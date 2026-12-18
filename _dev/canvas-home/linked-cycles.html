@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Linked cycles</title>
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="linked-cycles.html" aria-current="page">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Linked cycles"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    function timeline(){
+     const p=active().part
+     return chart('From '+meetings[p-1]+' to '+meetings[p]+', practice Part '+p+' and revise Part '+(p-1)+'. After the checkpoint, revise Part '+p+' for '+meetings[p+1]+'.')+
+     '<div class="pair"><div><div class="cap">Due before '+meetings[p]+'</div>'+practiceRows()+'</div>'+
+     '<div><div class="cap">Another attempt on '+meetings[p]+'</div><p>Revise the Part '+(p-1)+' skills you want to try again.</p>'+revisits()+'</div></div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth,d=active(),p=d.part
+      if(!w)return
+      const small=w<480
+      let out="",height=0
+      const margin=small?29:52
+      const span=(w-2*margin)/2
+      const base=small?82:70,r=small?49:58
+      height=base+r+42
+      for(let i=0;i<2;i++){
+       const start=margin+span*i,mid=start+span/2,end=start+span
+       const part=p+i
+       out+='<g color="'+(i===0?'var(--azure)':'var(--faint)')+'">'
+       out+=path('M'+start+' '+base+'H'+end)+arrow(end-13,base)
+       out+=path('M'+start+' '+base+'a'+span/2+' '+r+' 0 0 0 '+span+' 0')
+       out+=arrow(mid+span*.40,base+r*.6,-Math.atan(2*r*.8/(span*.6))*180/Math.PI)
+       out+=dot(mid,base)+dot(mid,base+r)
+       out+=t(mid,base-14,'Part '+part+' practice',small?13:18,i?'quiet':'')
+       out+=t(mid,base+r+25,'Part '+(part-1)+' revision',small?13:18,i?'quiet':'')
+       out+='</g>'
+      }
+      for(let j=0;j<3;j++){
+       const x=margin+j*span
+       out+='<g color="'+(j===1?'var(--azure)':'var(--sub)')+'">'+sq(x,base,j===1?7:5)+'</g>'
+       out+=t(x,16,meetings[p-1+j],small?14:17,j===1?'calendar':'small')
+       out+=t(x,35,'Checkpoint',small?11.5:14,j===1?'calendar':'axis')
+      }
+      const x=margin+Math.max(14,span*d.day/(p===2?21:23))
+      out+='<g color="var(--now)">'+path('M'+x+' '+(base-6)+'V'+(base+r+4),'style="stroke-width:1.4"')+dot(x,base,'var(--now)',3.5)+'</g>'
+      out+=t(x+(d.day<12?5:-5),base+18,'Today',small?11:13,'gold',d.day<12?'start':'end')
+
+     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+height+'" height="'+height+'">'+out+'</svg>'
+    }
+
+    build()
+  </script>
+</body>
+</html>

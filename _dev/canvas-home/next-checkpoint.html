@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Next checkpoint</title>
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html" aria-current="page">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Next checkpoint"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    function timeline(){
+     const p=active().part
+     return '<div class="meeting"><div><div class="cap">Part '+p+' · Practice</div><h3>Homework due</h3>'+practiceRows()+
+     '<div class="later"><div class="cap">Part '+(p-1)+' · Revision</div><p>Use your feedback from '+meetings[p-1]+' to prepare for another attempt.</p>'+revisits()+'</div></div>'+
+     chart('Practice Part '+p+' and revise Part '+(p-1)+' for the same checkpoint on '+longDate[p]+'.')+'</div>'+
+     '<div class="after"><strong>After '+meetings[p]+'</strong> · Revision moves to Part '+p+'. The next checkpoint is '+meetings[p+1]+'.</div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth,d=active(),p=d.part
+      if(!w)return
+      const small=w<480
+      let out="",height=0
+      height=190
+      const x=w*.654,r=53,y=46,start=w*.17
+      out+=path('M'+start+' '+y+'H'+(x-12))+arrow(x-13,y)+dot(start,y)
+      out+=path('M'+x+' '+y+' a'+r+' '+r+' 0 1 1 -0.01 0')+arrow(x+r,y+r+2,90)+arrow(x-r,y+r-2,-90)
+      out+=sq(x,y)+dot(x,y+2*r)
+      out+=t(start,16,'Practice',18)+t(start,33,'PART '+p,12,'small')
+      out+=t(x,23,'Checkpoint',19)
+      out+=t(x,y+r-9,longDate[p].split(',')[0].toUpperCase(),12,'small')+t(x,y+r+15,meetings[p],23)
+      out+=t(x,y+2*r+22,'Revision · Part '+(p-1),17)
+
+     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+height+'" height="'+height+'">'+out+'</svg>'
+    }
+
+    build()
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Weekly agenda</title>
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html" aria-current="page">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Weekly agenda"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    function timeline(){
+     const d=active(),p=d.part
+     const day=(kind,date,title,copy)=>'<div class="day '+kind+'"><time>'+date+'</time><i class="nav-marker"></i><div class="event"><h3>'+title+'</h3><p>'+copy+'</p></div></div>'
+     return '<div class="line-list">'+chart('Complete the practice and bring any revised skills to the '+meetings[p]+' checkpoint. Revise Part '+p+' for '+meetings[p+1]+'.')+
+     day('today-row','<b>Today</b>'+d.d,jump(d.now,lessonName(d.now)),'Practice Part '+p+' · Revise Part '+(p-1)+' blocks '+revisits())+
+     upcoming().map(h=>day('due-row','<b>Fri, '+h.date+'</b>5 PM','Homework '+links(h.ids),'Submit in Gradescope.')).join('')+
+     day('sitting','<b>'+longDate[p]+'</b>','Checkpoint','Part '+p+' skills and another attempt on revised Part '+(p-1)+' skills.')+
+     day('revise','<b>After</b>'+meetings[p],'Revision · Part '+p,'Revise '+links(idsFor(p))+' while you practice Part '+(p+1)+'.')+
+     day('next','<b>'+longDate[p+1]+'</b>','Checkpoint','Part '+(p+1)+' skills and another attempt on revised Part '+p+' skills.')+'</div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth,d=active(),p=d.part
+      if(!w)return
+      const small=w<480
+      let out="",height=0
+      const parent=el.parentNode
+      const pin=sel=>{const m=parent.querySelector(sel+' .nav-marker');return [m.offsetLeft+m.offsetWidth*.36,m.parentElement.offsetTop+m.offsetTop]}
+      const [x,y]=pin('.today-row'),[,cp]=pin('.sitting'),[,next]=pin('.next')
+      const rx=w<=540?18:30,ry=(next-cp)/2
+      height=parent.clientHeight
+      out+=path('M'+x+' '+y+'V'+cp)+arrow(x,cp-14,90)
+      parent.querySelectorAll('.due-row').forEach(row=>out+=dot(x,row.offsetTop+row.querySelector('.nav-marker').offsetTop))
+      out+='<g color="var(--now)">'+dot(x,y,'var(--now)',5)+'</g>'
+      out+=path('M'+x+' '+cp+'a'+rx+' '+ry+' 0 1 1 -0.01 0')
+      out+=arrow(x+rx,cp+ry-14,90)+arrow(x-rx,cp+ry,90)
+      out+=sq(x,cp,7)+dot(x+rx,cp+ry)+sq(x,next)
+     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+height+'" height="'+height+'">'+out+'</svg>'
+    }
+
+    build()
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* Design session controls sit outside the Canvas preview. */
+body {margin:0 auto;padding:0 16px;max-width:704px;background:#fff;color:#212121}
+body:has(#dark:checked) {background:#212121;color:#f4f4f4;color-scheme:dark}
+body:has(#dark:checked) #dated-study .eda {color-scheme:dark}
+nav {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:14px system-ui;padding:12px 8px;border-bottom:1px solid #9996}
+nav a {color:inherit;text-decoration:none}
+nav a[aria-current],nav a:hover {text-decoration:underline;text-underline-offset:4px}
+nav label {margin-left:auto}
+input {vertical-align:middle}
+button {box-sizing:border-box}
+svg {display:block}
+
+/* Canvas preview */
+@font-face{font-family:EdaSans;font-weight:600;src:url(sans-semibold.woff2) format("woff2")}
+@font-face{font-family:EdaSans;font-weight:300;src:url(sans-light.woff2) format("woff2")}
+@font-face{font-family:EdaRoman;font-weight:400;src:url(roman.woff2) format("woff2")}
+#dated-study .eda {
+  container-type:inline-size;color-scheme:light;
+  --paper:light-dark(#fff,#212121);--ink:light-dark(#1a1a1a,#fff);
+  --bodytext:light-dark(#282828,#dbdbdb);--sub:light-dark(#535353,#bcbcbc);
+  --divider:light-dark(#ddd,#494949);--azure:light-dark(#2e63c9,#78aff9);
+  --pale:light-dark(#edf3ff,#26364c);--chip:light-dark(#f3f3f3,#343434);
+  --now:light-dark(#8a6d07,#e5c044);--faint:light-dark(#a6afb9,#858585);
+  --roman:EdaRoman,"CMU Serif",Georgia,serif;--sans:EdaSans,"Source Sans 3",sans-serif;
+  background:var(--paper);color:var(--ink);text-align:left;font:300 16px/1.35 var(--sans);
+  padding:16px 8px 12px;overflow-wrap:anywhere;
+}
+#dated-study .eda * {box-sizing:border-box}
+#dated-study .eda :is(button,a) {font:inherit;text-align:inherit;cursor:pointer}
+#dated-study .eda button {color:inherit;background:transparent;border:0;padding:0}
+#dated-study .eda :is(h1,h2,h3,p) {color:inherit;margin:0;letter-spacing:normal;text-wrap:pretty}
+#dated-study .eda p {font:inherit;color:var(--bodytext)}
+#dated-study .eda h1 {font:400 clamp(22px,4.6cqi,32px)/1.15 var(--roman);margin:2px 0 12px}
+#dated-study .eda h2 {font:400 clamp(21px,3.65cqi,25px)/1.2 var(--roman)}
+#dated-study .eda h3 {font:400 19px/1.2 var(--roman)}
+#dated-study .eda .cap {font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+#dated-study .eda .bar {border-block:1px solid var(--divider);padding:3px 0 6px}
+#dated-study .eda .strip {display:flex;gap:6px;align-items:flex-start}
+#dated-study .eda .house {width:29px;height:44px;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--sub)}
+#dated-study .eda .house svg {width:20px;height:18px}
+#dated-study .eda .house::after {content:"";width:20px;height:2px;border-radius:1px;background:currentColor}
+#dated-study .eda .house[aria-pressed=true] {color:var(--ink)}
+#dated-study .eda .house:hover {color:var(--azure)}
+#dated-study .eda .rail {display:grid;grid-template-columns:5.4fr 3.7fr 4.3fr 4.3fr 4.3fr 2.8fr;gap:6px;min-width:0;flex:1}
+#dated-study .eda .part {display:flex;align-items:center;min-width:0;gap:2px}
+#dated-study .eda .number {font:400 17px/1 var(--roman);margin:0 1px;color:var(--sub)}
+#dated-study .eda .block {position:relative;min-width:0;flex:var(--count) 1 8px;display:grid;align-items:center;height:44px}
+#dated-study .eda .group {display:flex;align-items:center;justify-content:space-evenly;border:1px solid var(--faint);border-radius:4px;gap:2px;padding:3px 2px;min-width:0}
+#dated-study .eda .square {display:block;aspect-ratio:1;flex:1 1 0;max-width:10px;border-radius:21%;background:var(--faint)}
+#dated-study .eda .block:is(:hover,[aria-pressed=true]) .group {background:var(--pale);border-color:var(--azure)}
+#dated-study .eda .block[aria-pressed=true] .square {background:var(--azure)}
+#dated-study .eda .block[aria-pressed=true]::after {content:"";position:absolute;bottom:5px;left:8%;right:8%;height:2px;background:var(--azure)}
+#dated-study .eda .now .group {box-shadow:0 0 0 1px var(--now);border-color:var(--now)}
+#dated-study .eda .now::before {content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top:5px solid var(--now)}
+#dated-study .eda .readout {font:300 15px/1.3 var(--sans);color:var(--sub);display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+#dated-study .eda .today {color:var(--now);font-weight:600}
+#dated-study .eda .readout button:hover {text-decoration:underline}
+#dated-study .eda .body {padding-top:17px}
+#dated-study .eda .link {color:var(--azure);font-weight:600}
+#dated-study .eda .link:hover {text-decoration:underline}
+#dated-study .eda .drawing {position:relative;width:100%}
+#dated-study .eda .drawing svg {display:block;width:100%;overflow:visible}
+#dated-study .eda .drawing text {fill:var(--ink);font-family:var(--roman);font-weight:400}
+#dated-study .eda .info {border-block:1px solid var(--divider);padding:12px 0;margin:16px 0 14px}
+#dated-study .eda .info p+p {margin-top:6px}
+#dated-study .eda strong {font-weight:600;color:var(--ink)}
+#dated-study .eda .hours-title {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#dated-study .eda .hours-title span {color:var(--sub);font-size:15px}
+#dated-study .eda .hours {display:grid;grid-template-columns:1.1fr 1fr 1.15fr;gap:12px;margin-top:12px}
+#dated-study .eda .slot {display:grid;align-items:baseline;grid-template-columns:6.1em 1fr;font-size:15px;line-height:1.2;gap:2px 5px;margin-top:9px;color:var(--sub)}
+#dated-study .eda .slot b {font:normal 17px/1.2 var(--roman);color:var(--ink)}
+#dated-study .eda .slot small {grid-column:2;font:300 14px/1.15 var(--sans)}
+#dated-study .eda .intro {margin:6px 0 13px}
+#dated-study .eda .lesson {display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--divider);border-radius:13px;overflow:hidden}
+#dated-study .eda .episode {border-right:1px solid var(--divider);min-width:0}
+#dated-study .eda .image {display:block;background:#212121;position:relative;aspect-ratio:16/9}
+#dated-study .eda .image svg {width:100%;height:100%;display:block}
+#dated-study .eda .image:hover .play {fill:#111;fill-opacity:.92}
+#dated-study .eda .episode-copy {padding:11px 14px 15px}
+#dated-study .eda .episode-copy p {font-style:italic;font-size:15px;margin:4px 0;color:var(--sub)}
+#dated-study .eda .practice {padding:16px;min-width:0;align-self:center}
+#dated-study .eda .step {position:relative;margin-top:14px;padding-left:23px}
+#dated-study .eda .step:not(:last-child)::before {content:"";position:absolute;left:5px;top:12px;bottom:-26px;border-left:2px dashed var(--divider)}
+#dated-study .eda .step:after {content:"";position:absolute;top:7px;left:0;width:12px;height:12px;box-sizing:border-box;border:1.6px solid var(--sub);background:var(--paper);border-radius:50%}
+#dated-study .eda .step h3 {display:inline-block;font-size:18px;padding:2px 7px;border:1px solid var(--divider);border-radius:6px}
+#dated-study .eda .step .cap {font-size:10px;margin-left:7px}
+#dated-study .eda .step p {color:var(--sub);font-size:15px;margin-top:3px}
+#dated-study .eda .files {display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#dated-study .eda .files:empty {display:none}
+#dated-study .eda .files a {text-decoration:none;border-radius:4px;padding:4px 7px;background:var(--chip);color:var(--azure);font:600 14px/1.23 var(--sans)}
+#dated-study .eda .files a:hover {background:var(--azure);color:var(--paper)}
+#dated-study .eda .skills {display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px;margin:14px 0;color:var(--sub)}
+#dated-study .eda .skills span {display:flex;gap:6px;align-items:center}
+#dated-study .eda .skills .square {width:10px;height:10px;flex:none;background:var(--azure)}
+#dated-study .eda .turn {display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--divider);padding-top:12px;margin-top:16px}
+#dated-study .eda .turn button:last-child {text-align:right}
+@container(max-width:620px) {
+ #dated-study .eda .rail {grid-template-columns:1.35fr 1fr 1.15fr;gap:0 9px}
+ #dated-study .eda .hours {grid-template-columns:1fr;gap:14px}
+ #dated-study .eda .slot {grid-template-columns:6.1em 1fr 1fr;gap:4px; margin-top:6px}
+ #dated-study .eda .slot small {grid-column:3}
+ #dated-study .eda .readout {gap:3px 8px}
+ #dated-study .eda .lesson {grid-template-columns:1fr}
+ #dated-study .eda .episode {border-right:0;border-bottom:1px solid var(--divider)}
+}
+@container(max-width:480px){
+ #dated-study .eda .rail {grid-template-columns:1.18fr 1fr;gap:0 7px}
+ #dated-study .eda .strip {gap:4px}
+ #dated-study .eda .house {width:23px}
+ #dated-study .eda .number {font-size:15px}
+ #dated-study .eda .group {gap:1px;padding:3px 1px}
+ #dated-study .eda .readout {font-size:14px}
+ #dated-study .eda h1 {text-wrap:balance}
+ #dated-study .eda .slot {grid-template-columns:6em 1fr}
+ #dated-study .eda .slot small {grid-column:2}
+}
+
+#dated-study .eda .readout {flex-wrap:nowrap;min-height:34px}
+#dated-study .eda .readout .topic {min-width:0}
+#dated-study .eda .today {flex:none}
+#dated-study .eda .simulation {display:flex;align-items:center;gap:3px;margin-left:auto;flex:none;font-size:14px}
+#dated-study .eda .simulation button {height:32px;width:29px;border-radius:5px;display:grid;place-items:center;color:var(--azure)}
+#dated-study .eda .simulation button:hover {background:var(--pale)}
+#dated-study .eda .simulation button:disabled {color:var(--faint);background:transparent;cursor:default}
+#dated-study .eda .simulation svg {width:16px;height:16px}
+#dated-study .eda .drawing {color:var(--azure)}
+#dated-study .eda .drawing .small {font-family:var(--sans);font-weight:600;fill:var(--sub)}
+#dated-study .eda .drawing .calendar {font-family:var(--sans);font-weight:600;fill:var(--azure)}
+#dated-study .eda .drawing .gold {font-family:var(--sans);font-weight:600;fill:var(--now)}
+#dated-study .eda .drawing .quiet {fill:var(--sub)}
+#dated-study .eda .drawing .axis {font-family:var(--sans);font-weight:300;fill:var(--bodytext)}
+#dated-study .eda .drawing .route {fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#dated-study .eda .pair {display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:14px 0 2px}
+#dated-study .eda .pair h3 {font-size:20px;margin-bottom:3px}
+#dated-study .eda .pair p {font-size:16px}
+#dated-study .eda .pair .cap {margin-bottom:6px}
+#dated-study .eda .pair .row {display:flex;align-items:baseline;gap:8px}
+#dated-study .eda .row time {min-width:48px;color:var(--sub);font-variant-numeric:tabular-nums}
+#dated-study .eda .row + .row {margin-top:2px}
+#dated-study .eda .revision {display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#dated-study .eda .revision button,#dated-study .eda .assign button {min-height:28px}
+#dated-study .eda .info {padding:11px 0 12px;margin:14px 0 15px}
+#dated-study .eda .meeting {display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;margin-top:3px}
+#dated-study .eda .meeting .cap {margin-bottom:5px}
+#dated-study .eda .meeting h3 {font-size:20px;margin-bottom:4px}
+#dated-study .eda .meeting .later {border-top:1px solid var(--divider);margin-top:9px;padding-top:10px}
+#dated-study .eda .meeting .drawing {max-width:365px;margin:auto}
+#dated-study .eda .line-list {position:relative;padding:0;margin:9px 0 5px}
+#dated-study .eda .line-list .drawing {position:absolute;top:0;bottom:0;left:0;height:100%;pointer-events:none}
+#dated-study .eda .day {display:grid;position:relative;grid-template-columns:96px 92px minmax(0,1fr);align-items:center;min-height:64px;padding:7px 0}
+#dated-study .eda .day .event {grid-column:3;min-width:0}
+#dated-study .eda .day time {grid-column:1;color:var(--sub);font-size:16px;line-height:1.2}
+#dated-study .eda .day time b {display:block;font-weight:600}
+#dated-study .eda .day.today-row time {color:var(--now)}
+#dated-study .eda .day .event h3 {margin-bottom:1px}
+#dated-study .eda .day .event p {font-size:15px}
+#dated-study .eda .day .event h3 .link {font-family:var(--roman);font-weight:400}
+#dated-study .eda .day .event .revision {display:inline-flex;margin-left:4px}
+#dated-study .eda .nav-marker {position:absolute;left:96px;top:50%;width:92px;height:0}
+#dated-study .eda .event .later-topic {color:var(--sub);font-size:15px}
+#dated-study .eda .after {font-size:15px;margin:9px 0 0;color:var(--sub)}
+#dated-study .eda .after .link {min-height:24px}
+#dated-study .eda .body {padding-top:14px}
+#dated-study .eda .schedule {display:flow-root}
+#dated-study .eda .day {min-height:60px}
+@container(max-width:540px){
+ #dated-study .eda .day time b {text-wrap:balance}
+}
+@container(max-width:330px){
+}
+#dated-study .eda .readout .simulation button:focus-visible {outline:2px solid var(--azure)}
+@container(max-width:540px){
+ #dated-study .eda .pair {grid-template-columns:1fr;gap:12px;margin-top:10px}
+ #dated-study .eda .meeting {grid-template-columns:1fr;gap:8px}
+ #dated-study .eda .meeting .drawing {grid-row:1}
+ #dated-study .eda .day {grid-template-columns:65px 62px minmax(0,1fr)}
+ #dated-study .eda .nav-marker {left:65px;width:62px}
+ #dated-study .eda .day time {font-size:14px}
+ #dated-study .eda .day h3 {font-size:17px}
+ #dated-study .eda .readout {display:grid;grid-template-columns:auto 1fr;gap:0 6px}
+ #dated-study .eda .readout .simulation {grid-area:1/2}
+ #dated-study .eda .readout .topic {grid-area:2/1/3/3}
+ #dated-study .eda .line-list {margin-top:4px}
+}
