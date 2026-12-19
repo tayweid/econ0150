@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Home view</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html" aria-current="page">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Home view"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+
+    // The combined Home view: how one skill is passed (loop B), what unlocks a
+    // skill (three rows), and the semester as one line of Checkpoint Sessions (line A). The fifth date is a placeholder.
+    const F=17,FS=14,R=11,C=14
+    const practice=(xE,xH,y)=>g('var(--azure)',dot(xE,y)+dot(xH,y))+t(xE-6,y-16,'Exercise',F,'','start')+t(xH,y-16,'Homework',F)
+    const passed=(x,y)=>g('var(--azure)',sq(x,y,R))+t(x+R,y-R-10,'Passed',F+1,'','end')+t(x+R,y+R+19,'stays passed',FS,'axis','end')
+    const notyet=(x,y)=>g('var(--amber)',osq(x,y,R-1,'var(--amber-pale)'))
+    const blue=s=>g('var(--azure)',s)
+    const dashed='stroke-dasharray="5 5"'
+
+    const days=[...meetings.slice(1),'Dec 8']
+    const perPart=[1,2,3,4,5].map(p=>idsFor(p).reduce((n,i)=>n+skills[i].length,0))
+    const geo=w=>{const x0=14,step=(w-x0-60)/5;return{x0,step,X:j=>x0+step*j}}
+    const tone=(j,p)=>j>p?'var(--faint)':'var(--azure)'
+    const num=(x,y,n,fill)=>'<text x="'+x+'" y="'+(y+3.8)+'" text-anchor="middle" font-size="11" style="font-family:var(--sans);font-weight:600;fill:'+fill+'">'+n+'</text>'
+    // a numbered Part box: filled when the Part is new at this session
+    const box=(x,y,n,isNew,r=8)=>(isNew?sq(x,y,r):osq(x,y,r-.8,'var(--paper)',1.6))+num(x,y,n,isNew?'var(--paper)':'currentColor')
+    function header(w,y){
+      const {X}=geo(w),p=active().part
+      return days.map((name,i)=>t(X(i+1),y,name,15,i+1===p?'calendar':'small')).join('')
+    }
+    function today(w,y1,y2,labelY){
+      const {X,step}=geo(w),d=active(),p=d.part,x=X(p-1)+Math.max(10,step*d.day/(p===2?21:23))
+      return g('var(--now)',path('M'+x+' '+y1+'V'+y2,'style="stroke-width:1.4"'))+t(x,labelY,'Today',12.5,'gold')
+    }
+    const key=(x,y,names)=>g('var(--azure)',box(x,y-4,'',true,6)+box(x+names[0].length*7+44,y-4,'',false,6))+
+      t(x+12,y,names[0],13.5,'axis','start')+t(x+names[0].length*7+56,y,names[1],13.5,'axis','start')
+
+    // marks for the unlock rows: filled dot is done, open dot is missing, black square is locked
+    const done=(x,y)=>blue(dot(x,y,'currentColor',5.5))
+    const missing=(x,y)=>g('var(--sub)',dot(x,y,'var(--paper)',5.5))
+    const open_=(x,y)=>blue(osq(x,y,R))
+    const locked=(x,y)=>g('var(--ink)',sq(x,y,R-1))
+
+    const studies=[
+     {name:'Back through practice',note:'Passed leaves to the right. Not yet goes down and round, and rejoins the practice line on the way in: revision is practice again.',
+      draw(el,w){
+       const k=w/656,y=62,xE=44*k,xH=152*k,xC=410*k,xL=xC-104*k,xP=w-52*k,y2=y+72,yN=y+40,yR=y+46
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        path('M'+xC+' '+(y+R)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xL+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C,dashed)+
+        arrow(xL,y+23,-90)+dot(xL,yR)+osq(xC,y,R))
+       out+=notyet(xC,yN)+practice(xE,xH,y)+passed(xP,y)
+       out+=t(xC,y-R-10,'Checkpoint',F+1)
+       out+=t(xC+R+8,yN+5,'Not yet',F,'','start')+t(xC+R+8,yN+23,'try it again',FS,'axis','start')
+       out+=t(xL-13,yR-3,'Review',F,'','end')+t(xL-13,yR+15,'session',F,'','end')
+       svg(el,w,y2+12,out)
+      }},
+     {name:'A row of Part boxes on the line',note:'Each Checkpoint Session is one group of boxes, one per Part with skills on the table. The filled box is the Part that is new that day.',
+      draw(el,w){
+       const {X,x0}=geo(w),p=active().part,y=64,s=18
+       let out=g('var(--faint)',path('M'+x0+' '+y+'H'+X(5)))+g('var(--azure)',path('M'+x0+' '+y+'H'+X(p))+dot(x0,y,'var(--paper)',4))
+       for(let j=1;j<=5;j++){
+        const wd=j*s+8,left=X(j)-wd/2
+        let grp='<rect x="'+left+'" y="'+(y-13)+'" width="'+wd+'" height="26" rx="6" fill="'+(j===p?'var(--pale)':'var(--paper)')+'" stroke="currentColor" stroke-width="1.4"/>'
+        for(let n=1;n<=j;n++)grp+=box(left+4+s*(n-.5),y,n,n===j,7.5)
+        out+=g(tone(j,p),grp)
+       }
+       out+=header(w,16)+t(X(p),35,'Checkpoint Session',13,'calendar')+today(w,y-18,y+22,y+36)
+       out+=key(x0,y+62,['new that session','still open from earlier'])
+       svg(el,w,y+70,out)
+      }},
+     {name:'Three rows',note:'One row per case. If practice is missing, the skill is locked at that session. A first attempt needs the exercise and the homework. Another attempt also needs the missed skill redone. The review session is where any of it is made up.',
+      draw(el,w){
+       const k=w/656,xs=[214*k,318*k,422*k],xS=w-104*k,x1=176*k,rows=[52,92,132]
+       let out=t(xs[0],18,'Exercise',F)+t(xs[1],18,'Homework',F)+t(xs[2],18,'Revision',F)+t(xS,18,'Skill',F)
+       const row=(y,name,marks,ok)=>{
+        let s=t(0,y+5,name,F,'','start')
+        s+=g(ok?'var(--azure)':'var(--faint)',path('M'+x1+' '+y+'H'+(xS-R-4))+arrow(xS-R-4,y))
+        marks.forEach((m,i)=>{if(m)s+=(m>0?done:missing)(xs[i],y)})
+        s+=(ok?open_:locked)(xS,y)+t(xS+R+9,y+5,ok?'unlocked':'locked',FS,'axis','start')
+        return s
+       }
+       out+=row(rows[0],'Something missing',[1,-1,0],false)
+       out+=row(rows[1],'First attempt',[1,1,0],true)
+       out+=row(rows[2],'Another attempt',[1,1,1],true)
+       // the review session covers everything on the bottom row
+       const by=rows[2]+15,a=xs[0]-16,b=xs[2]+16,mid=(a+b)/2
+       out+=g('var(--sub)',path('M'+a+' '+by+'v6H'+b+'v-6','style="stroke-width:1.2"'))
+       out+='<text x="'+mid+'" y="'+(by+27)+'" text-anchor="middle" font-size="'+F+'">Review session<tspan class="axis" font-size="'+FS+'" dx="9">walk through your missed work with a TA</tspan></text>'
+       svg(el,w,by+36,out)
+      }}
+    ]
+
+    function timeline(){
+     const p=active().part
+     const fig=(i,cap)=>'<div class="cap">'+cap+'</div><div class="drawing" role="img" aria-label="'+esc(studies[i].note)+'" data-v="'+i+'"></div>'
+     return fig(0,'How a skill is passed')+'<div class="rule"></div>'+fig(2,'What unlocks a skill')+'<div class="rule"></div>'+fig(1,'Checkpoint Sessions')+
+     '<div class="pair"><div><div class="cap">Due before '+meetings[p]+'</div>'+practiceRows()+'</div>'+
+     '<div><div class="cap">On the table '+meetings[p]+'</div><p>Part '+p+' skills for the first time, and any Part '+(p-1)+' skill you still need.</p>'+revisits()+'</div></div>'
+    }
+    // course.js hands over the first drawing; all three figures are drawn.
+    function draw(){
+      page.querySelectorAll('.drawing').forEach(el=>{const w=el.clientWidth;if(w)studies[el.dataset.v].draw(el,w)})
+    }
+
+    build()
+  </script>
+</body>
+</html>

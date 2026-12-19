@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Skill lanes</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html" aria-current="page">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Skill lanes"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+    // The whole semester: one lane per Part, one column per checkpoint day.
+    // Every column lists what is on the table that day. The fifth date is a placeholder.
+    const days=[...meetings.slice(1),'Dec 8']
+
+    function timeline(){
+     const p=active().part
+     return chart('Each Part is practised, then first attempted on its own checkpoint day. Its skills come back on every later checkpoint day. On '+meetings[p]+', Part '+p+' is new and earlier Parts can be tried again.')+
+     '<div class="pair"><div><div class="cap">Due before '+meetings[p]+'</div>'+practiceRows()+'</div>'+
+     '<div><div class="cap">On the table '+meetings[p]+'</div><p>Part '+p+' skills for the first time. Any Part '+(p-1)+' skill you still need, after a review session.</p>'+revisits()+'</div></div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth,d=active(),p=d.part
+      if(!w)return
+      const small=w<480
+      const L=small?46:70,x0=L+(small?4:8),step=(w-x0-(small?16:26))/5
+      const X=j=>x0+step*j                 // j = 0 is the first day of class
+      const top=small?64:66,rh=small?27:30,Y=r=>top+rh*(r-1)
+      const bottom=Y(5)+18
+      let out=''
+      // the next checkpoint day
+      out+='<rect x="'+(X(p)-17)+'" y="'+(top-22)+'" width="34" height="'+(bottom-top+26)+'" rx="8" fill="var(--pale)"/>'
+      days.forEach((name,i)=>{
+       const j=i+1,on=j===p
+       out+=t(X(j),16,name,small?12:15,on?'calendar':'small')
+       if(on)out+=t(X(j),33,'Checkpoint',small?11:13,'calendar')
+      })
+      for(let r=1;r<=5;r++){
+       const y=Y(r),past=r<p
+       out+=t(L-6,y+5,'Part '+r,small?13:16,r===p?'':'quiet','end')
+       let lane=path('M'+X(r-1)+' '+y+'H'+(X(r)-9))+arrow(X(r)-9,y)
+       lane+=dot(X(r-1)+step*.36,y,'var(--paper)',small?3:3.6)+dot(X(r-1)+step*.64,y,'var(--paper)',small?3:3.6)
+       if(r<5)lane+=path('M'+(X(r)+8)+' '+y+'H'+X(5),'stroke-dasharray="2 5" style="stroke-width:1.4"')
+       lane+=osq(X(r),y,small?6:7.5,r===p?'currentColor':'var(--pale)')
+       for(let j=r+1;j<=5;j++)lane+=osq(X(j),y,small?3.6:4.5,'var(--paper)',1.6)
+       out+=g(r>p?'var(--faint)':'var(--azure)',lane)
+      }
+      const x=X(p-1)+Math.max(10,step*d.day/(p===2?21:23))
+      out+=g('var(--now)',path('M'+x+' '+(top-16)+'V'+(bottom+2),'style="stroke-width:1.4"'))
+      out+=t(x,bottom+15,'Today',small?11:12.5,'gold')
+      // legend
+      const ly=bottom+40,item=(x,mark,name)=>g('var(--azure)',mark(x,ly-4))+t(x+12,ly,name,small?11.5:13.5,'axis','start')
+      const lx=small?[6,w*.27,w*.6]:[L+2,L+2+w*.2,L+2+w*.47]
+      out+=item(lx[0],(x,y)=>dot(x,y,'var(--paper)',3.6),'practice')
+      out+=item(lx[1],(x,y)=>osq(x,y,6.5),'first attempt')
+      out+=item(lx[2],(x,y)=>osq(x,y,4.5,'var(--paper)',1.6),small?'another attempt':'another attempt, after a review session')
+      svg(el,w,ly+8,out)
+    }
+
+    build()
+  </script>
+</body>
+</html>

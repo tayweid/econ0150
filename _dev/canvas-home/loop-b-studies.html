@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Loop B studies</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html" aria-current="page">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Loop B studies"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+
+    // Loop B, tightened. Not yet goes round and rejoins the practice line.
+    // The review session is named inside the loop, so nothing hangs below it.
+    const F=17,FS=14,R=10,C=12
+    const blue=s=>g('var(--azure)',s)
+    const dashed='stroke-dasharray="5 5"'
+    const passed=(x,y)=>blue(sq(x,y,R))+t(x+R,y-R-9,'Passed',F,'','end')+t(x+R,y+R+18,'stays passed',FS,'axis','end')
+    const amber=(x,y)=>g('var(--amber)',osq(x,y,R-1,'var(--amber-pale)'))
+    const locked=(x,y)=>g('var(--ink)',sq(x,y,R-1.5))
+    // the practice line, the checkpoint, Passed, and the loop from the checkpoint round to xL
+    function frame(w,o){
+      const {y,H,xL,xC,xP,lead}=o,y2=y+H
+      return blue(
+        path('M'+lead+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        path('M'+xC+' '+(y+R)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xL+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C,dashed)+
+        arrow(xL,y+H*.45,-90)+osq(xC,y,R))+
+        t(xC,y-R-9,'Checkpoint',F)+passed(xP,y)
+    }
+    const practice=(xE,xH,y)=>blue(dot(xE,y)+dot(xH,y))+t(xE,y-15,'Exercise',F)+t(xH,y-15,'Homework',F)
+
+    const studies=[
+     {name:'Tighter, same route',note:'The loop rejoins after the homework, as before. The review session sits inside the loop and the whole figure is about half the height.',
+      draw(el,w){
+       const k=w/656,o={y:44,H:66,lead:22*k,xL:236*k,xC:430*k,xP:w-48*k},xm=(o.xL+o.xC)/2
+       let out=frame(w,o)+practice(66*k,166*k,o.y)+amber(o.xC,o.y+o.H*.5)
+       out+=t(o.xC+R+8,o.y+o.H*.5+5,'Not yet',F,'','start')
+       out+=t(xm,o.y+28,'Review session',F)+t(xm,o.y+46,'work a problem with a TA',FS,'axis')
+       svg(el,w,o.y+o.H+10,out)
+      }},
+     {name:'Back through exercise and homework',note:'The way back goes round the whole practice line, so the second pass runs through the exercise and homework again: make up what you missed, then try the skill at the next session.',
+      draw(el,w){
+       const k=w/656,o={y:44,H:66,lead:10,xL:22,xC:404*k,xP:w-48*k},xm=(o.xL+o.xC)/2
+       let out=frame(w,o)+practice(98*k,236*k,o.y)+amber(o.xC,o.y+o.H*.5)
+       out+=t(o.xC+R+8,o.y+o.H*.5+5,'Not yet',F,'','start')
+       out+=t(xm,o.y+28,'Review session',F)+t(xm,o.y+46,'make up what you missed, work a problem with a TA',FS,'axis')
+       svg(el,w,o.y+o.H+10,out)
+      }},
+     {name:'With Locked beside Not yet',note:'At the checkpoint a skill comes out one of three ways. Locked means its practice was missing, so it could not be tried. Locked and Not yet take the same way back.',
+      draw(el,w){
+       const k=w/656,o={y:44,H:84,lead:10,xL:22,xC:404*k,xP:w-48*k},xm=(o.xL+o.xC)/2
+       let out=frame(w,o)+practice(98*k,236*k,o.y)+amber(o.xC,o.y+34)+locked(o.xC,o.y+60)
+       out+=t(o.xC+R+8,o.y+39,'Not yet',F,'','start')
+       out+=t(o.xC+R+8,o.y+65,'Locked',F,'','start')+t(o.xC+R+68,o.y+65,'practice missing',FS,'axis','start')
+       out+=t(xm,o.y+37,'Review session',F)+t(xm,o.y+55,'make up what you missed, work a problem with a TA',FS,'axis')
+       svg(el,w,o.y+o.H+10,out)
+      }},
+     {name:'Locked as a gate before the checkpoint',note:'Locked is drawn where it happens: a skill with practice missing turns off before the checkpoint and drops straight into the review session.',
+      draw(el,w){
+       const k=w/656,o={y:44,H:66,lead:10,xL:22,xC:440*k,xP:w-48*k},xG=o.xC-86*k,xm=(o.xL+xG)/2
+       let out=frame(w,o)+practice(86*k,206*k,o.y)+amber(o.xC,o.y+o.H*.5)
+       out+=blue(path('M'+xG+' '+o.y+'V'+(o.y+o.H),dashed))+locked(xG,o.y+o.H*.5)
+       out+=t(o.xC+R+8,o.y+o.H*.5+5,'Not yet',F,'','start')
+       out+=t(xG+R+6,o.y+o.H*.5+5,'Locked',F-1,'','start')
+       out+=t(xm,o.y+28,'Review session',F)+t(xm,o.y+46,'make up what you missed, with a TA',FS,'axis')
+       svg(el,w,o.y+o.H+10,out)
+      }}
+    ]
+
+    function timeline(){
+     return studies.map((s,i)=>'<div class="study"><div class="cap">'+'ABCD'[i]+' · '+s.name+'</div><p class="lede">'+s.note+'</p><div class="drawing" role="img" aria-label="'+esc(s.note)+'" data-v="'+i+'"></div></div>').join('')
+    }
+    // course.js hands over the first drawing; every study on the page is drawn.
+    function draw(){
+      page.querySelectorAll('.drawing').forEach(el=>{const w=el.clientWidth;if(w)studies[el.dataset.v].draw(el,w)})
+    }
+
+    build()
+  </script>
+</body>
+</html>

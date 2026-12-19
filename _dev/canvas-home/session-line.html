@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Session line</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html" aria-current="page">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Session line"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+
+    // One line of Checkpoint Sessions. A session shows which Parts have skills on the table.
+    // The fifth date is a placeholder.
+    const days=[...meetings.slice(1),'Dec 8']
+    const perPart=[1,2,3,4,5].map(p=>idsFor(p).reduce((n,i)=>n+skills[i].length,0))
+    const geo=w=>{const x0=14,step=(w-x0-60)/5;return{x0,step,X:j=>x0+step*j}}
+    const tone=(j,p)=>j>p?'var(--faint)':'var(--azure)'
+    const num=(x,y,n,fill)=>'<text x="'+x+'" y="'+(y+3.8)+'" text-anchor="middle" font-size="11" style="font-family:var(--sans);font-weight:600;fill:'+fill+'">'+n+'</text>'
+    // a numbered Part box: filled when the Part is new at this session
+    const box=(x,y,n,isNew,r=8)=>(isNew?sq(x,y,r):osq(x,y,r-.8,'var(--paper)',1.6))+num(x,y,n,isNew?'var(--paper)':'currentColor')
+    function header(w,y){
+      const {X}=geo(w),p=active().part
+      return days.map((name,i)=>t(X(i+1),y,name,15,i+1===p?'calendar':'small')).join('')
+    }
+    function today(w,y1,y2,labelY){
+      const {X,step}=geo(w),d=active(),p=d.part,x=X(p-1)+Math.max(10,step*d.day/(p===2?21:23))
+      return g('var(--now)',path('M'+x+' '+y1+'V'+y2,'style="stroke-width:1.4"'))+t(x,labelY,'Today',12.5,'gold')
+    }
+    const key=(x,y,names)=>g('var(--azure)',box(x,y-4,'',true,6)+box(x+names[0].length*7+44,y-4,'',false,6))+
+      t(x+12,y,names[0],13.5,'axis','start')+t(x+names[0].length*7+56,y,names[1],13.5,'axis','start')
+
+    const studies=[
+     {name:'A row of Part boxes on the line',note:'Each Checkpoint Session is one group of boxes, one per Part with skills on the table. The filled box is the Part that is new that day.',
+      draw(el,w){
+       const {X,x0}=geo(w),p=active().part,y=64,s=18
+       let out=g('var(--faint)',path('M'+x0+' '+y+'H'+X(5)))+g('var(--azure)',path('M'+x0+' '+y+'H'+X(p))+dot(x0,y,'var(--paper)',4))
+       for(let j=1;j<=5;j++){
+        const wd=j*s+8,left=X(j)-wd/2
+        let grp='<rect x="'+left+'" y="'+(y-13)+'" width="'+wd+'" height="26" rx="6" fill="'+(j===p?'var(--pale)':'var(--paper)')+'" stroke="currentColor" stroke-width="1.4"/>'
+        for(let n=1;n<=j;n++)grp+=box(left+4+s*(n-.5),y,n,n===j,7.5)
+        out+=g(tone(j,p),grp)
+       }
+       out+=header(w,16)+t(X(p),35,'Checkpoint Session',13,'calendar')+today(w,y-18,y+22,y+36)
+       out+=key(x0,y+62,['new that session','still open from earlier'])
+       svg(el,w,y+70,out)
+      }},
+     {name:'A stack that grows',note:'The same boxes stacked on the line, newest on top. The stack gets taller as the semester goes: everything you have unlocked stays on the table.',
+      draw(el,w){
+       const {X,x0}=geo(w),p=active().part,s=19,y=22+5*s+10
+       let out=g('var(--faint)',path('M'+x0+' '+y+'H'+X(5)))+g('var(--azure)',path('M'+x0+' '+y+'H'+X(p))+dot(x0,y,'var(--paper)',4))
+       for(let j=1;j<=5;j++){
+        let grp=''
+        for(let n=1;n<=j;n++)grp+=box(X(j),y-10-s*(n-1)-2,n,n===j,8)
+        out+=g(tone(j,p),grp+'<rect x="'+(X(j)-3)+'" y="'+(y-3)+'" width="6" height="6" rx="1.5" fill="currentColor"/>')
+       }
+       out+=header(w,y+24)+t(X(p),y+42,'Checkpoint Session',13,'calendar')+today(w,y-16,y+10,y-22)
+       out+=key(x0,16,['new that session','still open from earlier'])
+       svg(el,w,y+50,out)
+      }},
+     {name:'Skill squares, as in the strip above',note:'Under each session, one row per Part and one small square per skill, the same squares as the strip at the top. Filled rows are new that day.',
+      draw(el,w){
+       const {X,x0}=geo(w),p=active().part,y=44,q=6.4,rh=11
+       let out=g('var(--faint)',path('M'+x0+' '+y+'H'+X(5)))+g('var(--azure)',path('M'+x0+' '+y+'H'+X(p))+dot(x0,y,'var(--paper)',4))
+       for(let j=1;j<=5;j++){
+        const wd=Math.max(...perPart.slice(0,j))*q,left=X(j)-wd/2+4
+        let grp=sq(X(j),y,6)
+        for(let n=1;n<=j;n++){
+         const yy=y+20+rh*(n-1)
+         grp+='<text x="'+(left-6)+'" y="'+(yy+3.6)+'" text-anchor="end" font-size="10" style="font-family:var(--sans);font-weight:600;fill:currentColor">'+n+'</text>'
+         for(let i=0;i<perPart[n-1];i++)grp+='<rect x="'+(left+i*q)+'" y="'+(yy-2.4)+'" width="4.8" height="4.8" rx="1.1" fill="'+(n===j?'currentColor':'var(--paper)')+'" stroke="currentColor" stroke-width="1"/>'
+        }
+        out+=g(tone(j,p),grp)
+       }
+       out+=header(w,16)+today(w,y-12,y+12,y-16).replace('text-anchor="middle"','text-anchor="end"')
+       svg(el,w,y+20+rh*5+4,out)
+      }}
+    ]
+
+    function timeline(){
+     return studies.map((s,i)=>'<div class="study"><div class="cap">'+'ABC'[i]+' · '+s.name+'</div><p class="lede">'+s.note+'</p><div class="drawing" role="img" aria-label="'+esc(s.note)+'" data-v="'+i+'"></div></div>').join('')
+    }
+    // course.js hands over the first drawing; every study on the page is drawn.
+    function draw(){
+      page.querySelectorAll('.drawing').forEach(el=>{const w=el.clientWidth;if(w)studies[el.dataset.v].draw(el,w)})
+    }
+
+    build()
+  </script>
+</body>
+</html>

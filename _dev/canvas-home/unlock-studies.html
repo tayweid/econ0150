@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Unlock studies</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html" aria-current="page">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Unlock studies"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+
+    // What unlocks a skill. Circles are practice: filled is done, open is missing.
+    // Squares are the skill at a Checkpoint Session: blue outline is unlocked, black is locked.
+    const F=17,FS=14,R=10,C=12
+    const blue=s=>g('var(--azure)',s)
+    const dashed='stroke-dasharray="5 5"'
+    const done=(x,y)=>blue(dot(x,y,'currentColor',5.5))
+    const missing=(x,y)=>g('var(--sub)',dot(x,y,'var(--paper)',5.5))
+    const open_=(x,y)=>blue(osq(x,y,R))
+    const locked=(x,y)=>g('var(--ink)',sq(x,y,R-1))
+
+    const studies=[
+     {name:'Three rows',note:'One row per case. If practice is missing, the skill is locked at that session. A first attempt needs the exercise and the homework. Another attempt also needs the missed skill redone. The review session is where any of it is made up.',
+      draw(el,w){
+       const k=w/656,xs=[214*k,318*k,422*k],xS=w-104*k,x1=176*k,rows=[52,92,132]
+       let out=t(xs[0],18,'Exercise',F)+t(xs[1],18,'Homework',F)+t(xs[2],18,'Revision',F)+t(xS,18,'Skill',F)
+       const row=(y,name,marks,ok)=>{
+        let s=t(0,y+5,name,F,'','start')
+        s+=g(ok?'var(--azure)':'var(--faint)',path('M'+x1+' '+y+'H'+(xS-R-4))+arrow(xS-R-4,y))
+        marks.forEach((m,i)=>{if(m)s+=(m>0?done:missing)(xs[i],y)})
+        s+=(ok?open_:locked)(xS,y)+t(xS+R+9,y+5,ok?'unlocked':'locked',FS,'axis','start')
+        return s
+       }
+       out+=row(rows[0],'Something missing',[1,-1,0],false)
+       out+=row(rows[1],'First attempt',[1,1,0],true)
+       out+=row(rows[2],'Another attempt',[1,1,1],true)
+       // the review session covers everything on the bottom row
+       const by=rows[2]+15,a=xs[0]-16,b=xs[2]+16,mid=(a+b)/2
+       out+=g('var(--sub)',path('M'+a+' '+by+'v6H'+b+'v-6','style="stroke-width:1.2"'))
+       out+='<text x="'+mid+'" y="'+(by+27)+'" text-anchor="middle" font-size="'+F+'">Review session<tspan class="axis" font-size="'+FS+'" dx="9">walk through your missed work with a TA</tspan></text>'
+       svg(el,w,by+36,out)
+      }},
+     {name:'One line, unrolled',note:'A skill read left to right. The exercise and homework open the first attempt. After a Not yet, each review session opens the next attempt.',
+      draw(el,w){
+       const k=w/656,y=70,xE=36*k,xH=140*k,x1=232*k,xR1=330*k,x2=424*k,xR2=528*k,x3=w-24*k
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(x1-R-3))+arrow(x1-R-3,y)+
+        path('M'+(x1+R)+' '+y+'H'+(x2-R-3),dashed)+arrow(x2-R-3,y)+
+        path('M'+(x2+R)+' '+y+'H'+(x3-R-3),dashed)+arrow(x3-R-3,y))
+       out+=done(xE,y)+done(xH,y)+done(xR1,y)+done(xR2,y)+open_(x1,y)+open_(x2,y)+open_(x3,y)
+       out+=t(xE,y+26,'Exercise',F)+t(xH,y+26,'Homework',F)
+       out+=t(xR1,y+26,'Review',F)+t(xR1,y+44,'session',F)+t(xR2,y+26,'Review',F)+t(xR2,y+44,'session',F)
+       out+=t(x1,y+26,'1st',FS,'axis')+t(x2,y+26,'2nd',FS,'axis')+t(x3,y+26,'3rd',FS,'axis','end').replace('x="'+x3+'"','x="'+(x3+R)+'"')
+       // what each stretch unlocks
+       const brace=(a,b,name)=>g('var(--sub)',path('M'+a+' '+(y-22)+'v-6H'+b+'v6','style="stroke-width:1.2"'))+t((a+b)/2,y-36,name,FS,'axis')
+       out+=brace(xE,xH,'both, for the first attempt')+brace(xR1-26*k,xR1+26*k,'one more, to try again')+brace(xR2-26*k,xR2+26*k,'and again')
+       svg(el,w,y+52,out)
+      }},
+     {name:'On the loop',note:'The loop from the Home view, with the prerequisites marked on it. Without them the skill is locked at that Checkpoint Session.',
+      draw(el,w){
+       const k=w/656,y=78,xE=44*k,xH=152*k,xC=410*k,xL=xC-104*k,xP=w-52*k,y2=y+72,yN=y+40,yR=y+46
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        path('M'+xC+' '+(y+R)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xL+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C,dashed)+
+        arrow(xL,y+23,-90)+osq(xC,y,R)+sq(xP,y,R))
+       out+=done(xE,y)+done(xH,y)+done(xL,yR)+g('var(--amber)',osq(xC,yN,R-1,'var(--amber-pale)'))
+       out+=t(xE-6,y-16,'Exercise',F,'','start')+t(xH,y-16,'Homework',F)+t(xC,y-R-10,'Checkpoint',F+1)
+       out+=t(xP+R,y-R-10,'Passed',F+1,'','end')+t(xC+R+8,yN+5,'Not yet',F,'','start')
+       out+=t(xL-13,yR-3,'Review',F,'','end')+t(xL-13,yR+15,'session',F,'','end')
+       out+=g('var(--sub)',path('M'+(xE-6)+' '+(y-38)+'v-6H'+(xH+34*k)+'v6','style="stroke-width:1.2"'))
+       out+=t((xE+xH)/2+14*k,y-52,'both done: unlocked for the first attempt',FS,'axis')
+       out+=t(xL-13,yR+35,'also done: unlocked to try again',FS,'axis','end')
+       svg(el,w,y2+14,out)
+      }}
+    ]
+
+    function timeline(){
+     return studies.map((s,i)=>'<div class="study"><div class="cap">'+'ABC'[i]+' · '+s.name+'</div><p class="lede">'+s.note+'</p><div class="drawing" role="img" aria-label="'+esc(s.note)+'" data-v="'+i+'"></div></div>').join('')
+    }
+    // course.js hands over the first drawing; every study on the page is drawn.
+    function draw(){
+      page.querySelectorAll('.drawing').forEach(el=>{const w=el.clientWidth;if(w)studies[el.dataset.v].draw(el,w)})
+    }
+
+    build()
+  </script>
+</body>
+</html>

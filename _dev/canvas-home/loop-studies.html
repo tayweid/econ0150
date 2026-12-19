@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Loop studies</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html" aria-current="page">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Loop studies"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+
+    // Three ways to keep the way back apart from the line to Passed.
+    // Shared pieces: practice on the left, Passed on the right, one loop with Not yet and a review session.
+    const F=17,FS=14,R=11,C=14
+    const practice=(xE,xH,y)=>g('var(--azure)',dot(xE,y)+dot(xH,y))+t(xE-6,y-16,'Exercise',F,'','start')+t(xH,y-16,'Homework',F)
+    const passed=(x,y)=>g('var(--azure)',sq(x,y,R))+t(x+R,y-R-10,'Passed',F+1,'','end')+t(x+R,y+R+19,'stays passed',FS,'axis','end')
+    const notyet=(x,y)=>g('var(--amber)',osq(x,y,R-1,'var(--amber-pale)'))
+    const blue=s=>g('var(--azure)',s)
+    const dashed='stroke-dasharray="5 5"'
+
+    const studies=[
+     {name:'Loop under the session',note:'The checkpoint is a wide box. Passed leaves from its side; the way back leaves from underneath and returns underneath.',
+      draw(el,w){
+       const k=w/656,y=62,bw=58,bh=17,xE=44*k,xH=150*k,xC=318*k,xP=w-52*k,a=38,y2=y+bh+96
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(xC-bw-3))+arrow(xC-bw-3,y)+
+        path('M'+(xC+bw)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        path('M'+(xC+a)+' '+(y+bh)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xC-a+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+bh+4),dashed)+
+        arrow(xC-a,y+bh+5,-90)+dot(xC,y2)+
+        '<rect x="'+(xC-bw)+'" y="'+(y-bh)+'" width="'+2*bw+'" height="'+2*bh+'" rx="8" fill="var(--pale)" stroke="currentColor" stroke-width="2"/>')
+       const yN=y+bh+46
+       out+=notyet(xC+a,yN)+practice(xE,xH,y)+passed(xP,y)
+       out+=t(xC,y+6,'Checkpoint',F)
+       out+=t(xC+a+R+8,yN+5,'Not yet',F,'','start')+t(xC+a+R+8,yN+23,'try it again',FS,'axis','start')
+       out+=t(xC-a-10,yN+5,'Next session',FS,'axis','end')
+       out+=t(xC,y2+24,'Review session',F)+t(xC,y2+42,'work a problem at the board with a TA',FS,'axis')
+       svg(el,w,y2+50,out)
+      }},
+     {name:'Back through practice',note:'Passed leaves to the right. Not yet goes down and round, and rejoins the practice line on the way in: revision is practice again.',
+      draw(el,w){
+       const k=w/656,y=62,xE=44*k,xH=152*k,xC=410*k,xL=xC-104*k,xP=w-52*k,y2=y+72,yN=y+40,yR=y+46
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        path('M'+xC+' '+(y+R)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xL+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C,dashed)+
+        arrow(xL,y+23,-90)+dot(xL,yR)+osq(xC,y,R))
+       out+=notyet(xC,yN)+practice(xE,xH,y)+passed(xP,y)
+       out+=t(xC,y-R-10,'Checkpoint',F+1)
+       out+=t(xC+R+8,yN+5,'Not yet',F,'','start')+t(xC+R+8,yN+23,'try it again',FS,'axis','start')
+       out+=t(xL-13,yR-3,'Review',F,'','end')+t(xL-13,yR+15,'session',F,'','end')
+       svg(el,w,y2+12,out)
+      }},
+     {name:'Passed lifts off',note:'The cycle is its own closed square with the checkpoint at one corner. Passed leaves upward, off the cycle altogether.',
+      draw(el,w){
+       const k=w/656,y=92,up=46,xE=44*k,xH=150*k,xC=318*k,xN=xC+132*k,xP=w-52*k,y2=y+106,yN=y+56
+       let out=blue(
+        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+xC+' '+(y-R)+'V'+(y-up+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C+'H'+(xP-R-3))+arrow(xP-R-3,y-up)+
+        path('M'+(xC+R)+' '+y+'H'+(xN-C)+'a'+C+' '+C+' 0 0 1 '+C+' '+C+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xC+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+R+4),dashed)+
+        arrow(xC,y+R+5,-90)+dot((xC+xN)/2,y2)+osq(xC,y,R))
+       out+=notyet(xN,yN)+practice(xE,xH,y)+passed(xP,y-up)
+       out+=t(xC-R-8,y+R+20,'Checkpoint',F+1,'','end')
+       out+=t(xN+R+8,yN+5,'Not yet',F,'','start')+t(xN+R+8,yN+23,'try it again',FS,'axis','start')
+       out+=t(xC-10,yN+22,'Next session',FS,'axis','end')
+       out+=t((xC+xN)/2,y2+24,'Review session',F)+t((xC+xN)/2,y2+42,'work a problem at the board with a TA',FS,'axis')
+       svg(el,w,y2+50,out)
+      }}
+    ]
+
+    function timeline(){
+     return studies.map((s,i)=>'<div class="study"><div class="cap">'+'ABC'[i]+' · '+s.name+'</div><p class="lede">'+s.note+'</p><div class="drawing" role="img" aria-label="'+esc(s.note)+'" data-v="'+i+'"></div></div>').join('')
+    }
+    // course.js hands over the first drawing; every study on the page is drawn.
+    function draw(){
+      page.querySelectorAll('.drawing').forEach(el=>{const w=el.clientWidth;if(w)studies[el.dataset.v].draw(el,w)})
+    }
+
+    build()
+  </script>
+</body>
+</html>

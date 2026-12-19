@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Skill loop</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html" aria-current="page">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Skill loop"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+    // One skill, start to finish. The loop has an exit: a passed skill leaves it.
+    function timeline(){
+     const p=active().part
+     return chart('Practice a skill, then try it on a checkpoint. If you pass, the skill stays passed. If not yet, come to a review session and try it again on the next checkpoint day.')+
+     '<div class="trio"><div><div class="cap">Before · practice</div><p>The exercise and homework for a skill open it on the checkpoint.</p>'+practiceRows()+'</div>'+
+     '<div><div class="cap">'+longDate[p]+' · checkpoint</div><p>Part '+p+' skills first. Then pick up any earlier skill you still need, until class ends.</p>'+revisits()+'</div>'+
+     '<div><div class="cap">After · review session</div><p>Not yet, or missed the practice? Work a problem at the board with a TA, then try the skill again on '+meetings[p+1]+'.</p></div></div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth
+      if(!w)return
+      const small=w<480,k=w/656
+      const y=small?66:72,y2=y+(small?104:112),R=small?9:11
+      const xE=small?26:44*k,xH=small?w*.24:150*k,xC=small?w*.46:318*k,xN=small?w*.72:446*k,xP=w-(small?20:52*k)
+      const xR=(xC+xN)/2,yN=y+(y2-y)*.5,c=14
+      const f=small?13:17,fs=small?11.5:14
+      let out=''
+      // practice, then the checkpoint, then out
+      out+=g('var(--azure)',
+        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
+        dot(xE,y)+dot(xH,y)+
+        // the way back: not yet, review session, next checkpoint day
+        path('M'+xN+' '+y+'V'+(y2-c)+'a'+c+' '+c+' 0 0 1 -'+c+' '+c+'H'+(xC+c)+'a'+c+' '+c+' 0 0 1 -'+c+' -'+c+'V'+(y+R+4),'stroke-dasharray="5 5"')+
+        arrow(xC,y+R+5,-90)+
+        dot(xR,y2)+
+        osq(xC,y,R)+sq(xP,y,R))
+      out+=g('var(--amber)',osq(xN,yN,R-1,'var(--amber-pale)'))
+      // names
+      if(small)out+=t(xE-6,y-16,'Practice',f,'','start')
+      else out+=t(xE-6,y-16,'Exercise',f,'','start')+t(xH,y-16,'Homework',f)
+      out+=t(xC,y-R-10,'Checkpoint',f+1)
+      out+=t(xP+R,y-R-10,'Passed',f+1,'','end')
+      out+=t(xP+R,y+R+19,'stays passed',fs,'axis','end')
+      out+=t(xN+R+8,yN+(small?-2:5),'Not yet',f,'','start')
+      if(!small)out+=t(xN+R+8,yN+23,'try it again',fs,'axis','start')
+      out+=t(xR,y2+24,'Review session',f)
+      out+=t(xR,y2+42,small?'with a TA':'work a problem at the board with a TA',fs,'axis')
+      out+=t(xC-10,yN+(small?-2:5),small?'Next':'Next checkpoint',fs,'axis','end')
+      out+=t(xC-10,yN+(small?13:22),small?'checkpoint':'day',fs,'axis','end')
+      // when
+      out+=t(xE-6,16,'BEFORE',11.5,'small','start')+t(xC,16,'IN CLASS',11.5,'small')+t(xP+R,16,'DONE',11.5,'small','end')
+      svg(el,w,y2+52,out)
+    }
+
+    build()
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Checkpoint day</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-studies.html">Loop studies</a>
+    <a href="session-line.html">Session line</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="skill-loop.html">Skill loop</a>
+    <a href="skill-lanes.html">Skill lanes</a>
+    <a href="checkpoint-day.html" aria-current="page">Checkpoint day</a>
+    <a href="linked-cycles.html">Linked cycles</a>
+    <a href="next-checkpoint.html">Next checkpoint</a>
+    <a href="weekly-agenda.html">Weekly agenda</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Checkpoint day"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    // Outlined square in the current colour, with a pale fill.
+    const osq=(x,y,r,fill='var(--pale)',w=2)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(2,r*.3)+'" fill="'+fill+'" stroke="currentColor" stroke-width="'+w+'"/>'
+    const g=(color,s)=>'<g color="'+color+'">'+s+'</g>'
+    const svg=(el,w,h,out)=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" height="'+h+'">'+out+'</svg>'
+
+    // The class period itself. A skill that is not yet passed does not go back:
+    // it moves on to the second half of the next checkpoint day.
+    function timeline(){
+     const p=active().part
+     return chart('On '+longDate[p]+' class starts with the Part '+p+' skills. Then pick up any earlier skill you still need, until class ends. A skill that is not yet passed goes to a review session and comes back in the second half of '+longDate[p+1]+'.')+
+     '<div class="pair"><div><div class="cap">Due before '+meetings[p]+'</div>'+practiceRows()+'</div>'+
+     '<div><div class="cap">Earlier skills on '+meetings[p]+'</div><p>Any Part '+(p-1)+' skill you still need.</p>'+revisits()+'</div></div>'
+    }
+
+    function draw(el){
+      const w=el.clientWidth,d=active(),p=d.part
+      if(!w)return
+      const small=w<480
+      const L=small?58:98,R=w-(small?4:10),bw=R-L,cut=L+bw*.4,h=small?46:44
+      const y1=28,y2=y1+h+(small?150:142)
+      const xs=L+bw*.2,xe=cut+(R-cut)/2
+      const f=small?13.5:17,fs=small?11.5:14
+      const bar=(y,part,main)=>{
+       const c=main?'var(--azure)':'var(--faint)'
+       let s=g(c,'<rect x="'+L+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="9" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/>')
+       // the half a returning skill lands in
+       s+=g(main?'var(--faint)':'var(--azure)','<path d="M'+cut+' '+y+'H'+(R-9)+'a9 9 0 0 1 9 9V'+(y+h-9)+'a9 9 0 0 1 -9 9H'+cut+'Z" fill="'+(main?'none':'var(--pale)')+'" stroke="'+(main?'none':'currentColor')+'" stroke-width="1.8"/>')
+       s+=g(c,path('M'+cut+' '+y+'V'+(y+h),'style="stroke-width:1.4"'))
+       s+=t(xs,y+(small?19:h/2+6),'New skills',f,main?'':'quiet')
+       if(small)s+=t(xs,y+36,'Part '+part,fs,'axis')
+       else s+=t(L+12,y+h/2+5,'Part '+part,fs,'axis','start')
+       s+=t(xe,y+19,'Earlier skills',f,main?'quiet':'')
+       s+=t(xe,y+36,small?'until class ends':'pick up what you need, until class ends',fs,'axis')
+       s+=t(L-10,y+18,longDate[part].split(',')[0].toUpperCase(),11.5,'small','end')
+       s+=t(L-10,y+37,meetings[part],small?14:17,main?'calendar':'small','end')
+       return s
+      }
+      let out=bar(y1,p,true)+bar(y2,p+1,false)
+      const yF=y1+h+20,yN=yF+34,yR=yN+40,c=12
+      out+=g('var(--azure)',
+        path('M'+xs+' '+(y1+h)+'V'+yF)+
+        path('M'+xs+' '+yF+'H'+(xs+(small?34:54)))+arrow(xs+(small?34:54),yF)+
+        sq(xs+(small?46:67),yF,small?7:8)+
+        path('M'+xs+' '+yF+'V'+(yN-11))+
+        path('M'+xs+' '+(yN+11)+'V'+(yR+22-c)+'a'+c+' '+c+' 0 0 0 '+c+' '+c+'H'+(xe-c)+'a'+c+' '+c+' 0 0 1 '+c+' '+c+'V'+(y2-4),'stroke-dasharray="5 5"')+
+        arrow(xe,y2-3,90)+dot(xs,yR))
+      out+=g('var(--amber)',osq(xs,yN,small?7:8.5,'var(--amber-pale)'))
+      out+=t(xs+(small?58:82),yF+5,'Passed',f,'','start')
+      if(!small)out+=t(xs+146,yF+5,'stays passed',fs,'axis','start')
+      out+=t(xs+18,yN+5,'Not yet',f,'','start')
+      out+=t(xs+18,yR+5,'Review session',f,'','start')
+      if(!small)out+=t(xs+140,yR+5,'work a problem at the board with a TA',fs,'axis','start')
+      svg(el,w,y2+h+6,out)
+    }
+
+    build()
+  </script>
+</body>
+</html>

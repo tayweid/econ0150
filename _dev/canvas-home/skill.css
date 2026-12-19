@@ -1,0 +1,22 @@
+/* Additions for the skill-centred mockups (skill-loop, skill-lanes, checkpoint-day).
+   Loaded after course.css; the three earlier mockups do not use it. */
+#dated-study .eda {
+  --amber:light-dark(#b26a00,#e9a23b);--amber-pale:light-dark(#fdf1dc,#4a3a1e);
+}
+#dated-study .eda .drawing .amber {fill:var(--amber)}
+#dated-study .eda .drawing .dash {stroke-dasharray:5 5}
+#dated-study .eda .drawing .thin {stroke-width:1.2}
+#dated-study .eda .trio {display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin:12px 0 2px}
+#dated-study .eda .trio .cap {margin-bottom:5px}
+#dated-study .eda .trio p {font-size:15.5px}
+#dated-study .eda .trio .row {display:flex;align-items:baseline;gap:8px;font-size:15.5px;margin-top:4px}
+#dated-study .eda .trio .revision {margin-top:3px}
+#dated-study .eda .lede {font-size:16px;margin:0 0 8px}
+@container(max-width:540px){
+ #dated-study .eda .trio {grid-template-columns:1fr;gap:12px}
+}
+#dated-study .eda .study + .study {border-top:1px solid var(--divider);margin-top:14px;padding-top:14px}
+#dated-study .eda .study .cap {margin-bottom:3px}
+#dated-study .eda .study .lede {font-size:15px;color:var(--sub);margin-bottom:10px}
+#dated-study .eda .rule {border-top:1px solid var(--divider);margin:12px 0 12px}
+#dated-study .eda .schedule > .cap {margin-bottom:2px}
