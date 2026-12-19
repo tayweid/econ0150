@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Checkpoint sequence</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="checkpoint-sequence.html" aria-current="page">Checkpoint sequence</a>
+    <a href="checkpoint-horizontal.html">Earlier sequence</a>
+    <a href="home-view.html">Home view</a>
+    <label><input id="headings" type="checkbox" checked> Show sequence</label>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Checkpoint sequence"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    const headings = document.querySelector('#headings')
+    headings.addEventListener('change', redraw)
+
+    function timeline() {
+      const alt = 'First attempt. Complete the exercise and homework to unlock the skill. ' +
+        'Missing practice leaves it locked and it will not be graded. ' +
+        'At the checkpoint, an unlocked skill can earn Passed or Not yet. ' +
+        'Revision. At a review session, redo a skill marked Not yet or make up missing practice for a locked skill. ' +
+        'Completing the review unlocks the skill for the next session.'
+      return '<section class="study">' + chart(alt) +
+        '<p>After revision, try the skill at the next Checkpoint Session. A passed skill stays passed.</p></section>'
+    }
+
+    function draw(el) {
+      const square = (x, y, color, fill) =>
+        '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" rx="3" ' +
+        'stroke="var(--' + color + ')" stroke-width="2" fill="var(--' + fill + ')"/>'
+      const detail = (x, y, name) => t(x, y, name, 15, 'axis')
+      const dashed = 'stroke-dasharray="5 5"'
+
+      // Practice continues straight to Unlocked, with a drop to Locked.
+      const practice =
+        path('M106 46H274M232 46V204q0 14 14 14H274') +
+        arrow(274, 46) + arrow(274, 218) +
+        dot(106, 46, 'var(--paper)', 6) +
+        t(92, 42, 'Exercise', 16, '', 'end') + t(92, 61, '+ homework', 16, '', 'end') +
+        detail(169, 34, '2 of 2 practice') + detail(169, 68, 'Missing practice')
+
+      // Both outcomes are 96 units from the center of Unlocked.
+      const checkpoint =
+        square(288, 46, 'azure', 'pale') + t(288, 25, 'Unlocked', 17) +
+        path('M299 46H370') + arrow(370, 46) +
+        sq(384, 46, 10) + t(384, 25, 'Passed', 17) +
+        path('M288 57V100') + arrow(288, 100, 90) +
+        t(288, 121, 'Not yet', 17) + square(288, 142, 'amber', 'amber-pale') +
+        '<g color="var(--ink)">' + sq(288, 218, 10) + '</g>' +
+        t(288, 247, 'Locked', 17) + detail(288, 265, 'not graded')
+
+      // The review path starts halfway between Not yet and Locked.
+      const review =
+        path('M288 153V208M288 180H596', dashed) + arrow(596, 180) +
+        detail(389, 168, 'Redo the skill') + detail(389, 202, 'Make up missed practice') +
+        dot(492, 180, 'var(--paper)', 6) +
+        t(492, 145, 'Review', 17) + t(492, 164, 'session', 17) +
+        square(610, 180, 'azure', 'pale') + t(610, 210, 'Unlocked', 17)
+
+      const diagram = practice + checkpoint + review
+      if (!headings.checked) {
+        el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 280">' + diagram + '</svg>'
+        return
+      }
+
+      const stage = (left, right, name) =>
+        t((left+right)/2, 24, name, 18) +
+        '<path d="M' + left + ' 36H' + right + '" stroke="var(--divider)"/>'
+      el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 324">' +
+        stage(4, 225, '1 · First attempt') +
+        stage(239, 433, '2 · At the checkpoint') +
+        stage(447, 652, '3 · Revision') +
+        '<g transform="translate(0 44)">' + diagram + '</g></svg>'
+    }
+    build()
+  </script>
+</body>
+</html>
