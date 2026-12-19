@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Locked skills in the loop</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+  <style>
+    #dated-study .eda .study + .study { margin-top: 18px; padding-top: 18px }
+    #dated-study .eda .study .drawing { max-width: 680px; margin: 6px auto }
+    #dated-study .eda .study .drawing svg { height: auto }
+    #dated-study .eda .study p { font-size: 15.5px }
+    #dated-study .eda .examples {
+      display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0;
+      color: var(--sub); font-size: 15px;
+    }
+    #dated-study .eda .examples label {
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 28px;
+    }
+    #dated-study .eda .examples input { margin: 0; accent-color: var(--azure) }
+    #dated-study .eda .examples label:has(:checked) { color: var(--azure) }
+  </style>
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="lock-loop-studies.html" aria-current="page">Lock in the loop</a>
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="loop-b-studies.html">Loop B studies</a>
+    <a href="session-line.html">Session line</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Locked skills in the loop"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    const group = (color, marks) => '<g color="var(--' + color + ')">' + marks + '</g>'
+    const line = (d, dashed = false) => path(d, dashed ? 'stroke-dasharray="5 5"' : '')
+    const locked = (x, y) => group('ink', sq(x, y, 10))
+    const practiceDot = (x, y, done) => dot(x, y, done ? 'currentColor' : 'var(--paper)', 5.5)
+    const skill = (x, y, fill = 'pale') =>
+      '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" rx="3" ' +
+      'stroke="currentColor" stroke-width="2" fill="var(--' + fill + ')"/>'
+    const figure = (height, marks) =>
+      '<svg aria-hidden="true" viewBox="0 0 656 ' + height + '">' + marks + '</svg>'
+
+    function bracket(left, right, y, name, requirement) {
+      const mid = (left + right) / 2
+      return group('sub', path('M' + left + ' ' + y + 'v6H' + right + 'v-6', 'style="stroke-width:1.2"')) +
+        t(mid, y+27, name, 17) + t(mid, y+45, requirement, 14, 'axis')
+    }
+
+    // The reattempt joins the line after practice, before the eligibility check.
+    function loop({ y, left, check, startLocked = false, ready = true, attempted = true, revised = true }) {
+      const bottom = y + 94, mid = (left + check) / 2
+      const showReturn = ready || attempted
+      const back = 'M' + check + ' ' + (y+11) + 'V' + (bottom-15) +
+        'q0 15 -15 15H' + (left+15) + 'q-15 0 -15 -15V' + (y+15) + 'q0 -15 15 -15'
+      let out = group(ready ? 'azure' : 'faint',
+        line('M' + (check+11) + ' ' + y + 'H596') + arrow(596, y) + sq(610, y, 11)) +
+        group(showReturn ? 'azure' : 'faint',
+        line(back, true) + arrow(left+28, bottom, 180) + practiceDot(left, y+48, revised)) +
+        group(showReturn ? 'amber' : 'faint', skill(check, y+45, showReturn ? 'amber-pale' : 'paper')) +
+        t(610, y-21, 'Passed', 18) + t(check+20, y+50, 'Not yet', 17, '', 'start') +
+        t(left-14, y+53, 'Revision', 17, '', 'end') +
+        bracket(left, check, bottom+13, 'Reattempts', '2 of 2 practice + revision')
+      if (startLocked) out += locked(mid, bottom) + t(mid, bottom-19, 'Locked', 16)
+      return out
+    }
+
+    function practice(y, exercise, homework, complete = true) {
+      return group('azure', practiceDot(exercise, y, true)) +
+        group(complete ? 'azure' : 'sub', practiceDot(homework, y, complete)) +
+        t(exercise, y-20, 'Exercise', 17) + t(homework, y-20, 'Homework', 17) +
+        bracket(exercise-32, homework+32, y+17, 'First attempt', '2 of 2 practice')
+    }
+
+    function firstMark() {
+      const y = 48
+      return figure(y+163,
+        group('azure', line('M47 48H468') + arrow(468, y) + skill(482, y)) +
+        locked(47, y) + t(47, y-20, 'Locked', 17) + t(47, y+29, 'not graded', 14, 'axis') +
+        practice(y, 148, 244) + t(482, y-21, 'Checkpoint', 18) +
+        loop({ y, left: 356, check: 482, startLocked: true }))
+    }
+
+    function sharedCheck() {
+      const y = 98
+      return figure(y+163,
+        group('azure', line('M24 98H468') + arrow(468, y) + skill(482, y)) +
+        practice(y, 66, 170) +
+        group('sub', line('M306 98q16 0 16 -16V54q0 -16 16 -16H468') + arrow(468, 38)) +
+        t(395, 26, 'Work missing', 15, 'axis') + locked(482, 38) +
+        t(504, 43, 'Locked', 17, '', 'start') + t(566, 43, '· not graded', 14, 'axis', 'start') +
+        t(385, y-12, 'Work complete', 15, 'axis') + t(482, y-27, 'Checkpoint', 18) +
+        loop({ y, left: 286, check: 482 }))
+    }
+
+    const examples = [
+      { name: 'Missing homework', homework: false, revised: false,
+        note: 'Locked · not graded. Make up the homework at a review session after the checkpoint.' },
+      { name: 'First attempt', homework: true, revised: false,
+        note: 'Both practice items are complete. You can attempt the skill at the checkpoint.' },
+      { name: 'Revision due', homework: true, revised: false, retry: true,
+        note: 'Locked · not graded. Revise the skill you missed with a TA at a review session.' },
+      { name: 'Reattempt', homework: true, revised: true, retry: true,
+        note: 'Revision is complete. You can try the skill again at the next Checkpoint Session.' }
+    ]
+    let selected = 0
+
+    function changingSquare(example) {
+      const y = 50
+      const ready = example.homework && (!example.retry || example.revised)
+      return figure(y+163,
+        group('azure', line('M31 50H166')) +
+        group(example.homework ? 'azure' : 'faint', line('M166 50H301')) +
+        group(ready ? 'azure' : 'faint', line('M301 50H428') + arrow(428, y)) +
+        practice(y, 68, 166, example.homework) +
+        (ready ? group('azure', skill(442, y)) : locked(442, y)) +
+        t(442, y-21, 'Checkpoint', 18) +
+        t(352, y-12, ready ? 'Unlocked' : 'Locked', 15, 'axis') +
+        loop({ y, left: 286, check: 442, ready, attempted: !!example.retry, revised: example.revised }))
+    }
+
+    const explanation = 'A first attempt needs the exercise and homework. Only an unlocked skill is graded. ' +
+      'Passed stays passed. After Not yet, revise the skill at a review session to try again.'
+    function timeline() {
+      const choices = examples.map((e, i) =>
+        '<label><input type="radio" name="example" value="' + i + '"' +
+        (i === selected ? ' checked' : '') + '>' + e.name + '</label>').join('')
+      return '<section class="study"><h2 class="cap">A · Each attempt starts locked</h2>' +
+        chart(explanation) + '<p>Locked attempts are not graded. Got “Not yet”? Revise the skill at a review session.</p></section>' +
+        '<section class="study"><h2 class="cap">B · One check before every attempt</h2>' +
+        chart(explanation) + '<p>Make up missed practice or revise a skill at a review session. Try it at the next Checkpoint Session.</p></section>' +
+        '<section class="study"><h2 class="cap">C · One checkpoint square, four examples</h2>' +
+        '<div class="examples" role="radiogroup" aria-label="Sample skill">' + choices + '</div>' +
+        chart(explanation) + '<p class="example-note"></p></section>'
+    }
+
+    function showExample(el) {
+      const example = examples[selected]
+      el.innerHTML = changingSquare(example)
+      el.setAttribute('aria-label', example.name + '. ' + explanation)
+      page.querySelector('.example-note').textContent = example.note
+    }
+    function draw() {
+      const [a, b, c] = page.querySelectorAll('.study .drawing')
+      a.innerHTML = firstMark()
+      b.innerHTML = sharedCheck()
+      showExample(c)
+    }
+    page.addEventListener('change', event => {
+      if (event.target.name !== 'example') return
+      selected = Number(event.target.value)
+      showExample(page.querySelector('.examples + .drawing'))
+    })
+    build()
+  </script>
+</body>
+</html>
