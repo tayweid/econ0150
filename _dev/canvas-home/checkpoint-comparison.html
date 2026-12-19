@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Checkpoint comparison</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="checkpoint-comparison.html" aria-current="page">Checkpoint comparison</a>
+    <a href="checkpoint-states.html">Full loop</a>
+    <a href="home-view.html">Home view</a>
+    <a href="session-line.html">Session line</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Checkpoint comparison"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    const dashed = 'stroke-dasharray="5 5"'
+    const square = (x, y, fill) =>
+      '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" rx="3" ' +
+      'stroke="currentColor" stroke-width="2" fill="var(--' + fill + ')"/>'
+    const unlocked = (x, y) => square(x, y, 'pale')
+    const locked = (x, y) => '<g color="var(--ink)">' + sq(x, y, 10) + '</g>'
+    const passed = (x, y) => sq(x, y, 10)
+    const notYet = (x, y) => '<g color="var(--amber)">' + square(x, y, 'amber-pale') + '</g>'
+    const detail = (x, y, text, align) => t(x, y, text, 15, 'axis', align)
+    const figure = (height, marks) =>
+      '<svg aria-hidden="true" viewBox="0 0 656 ' + height + '">' + marks + '</svg>'
+
+    // Each row stands alone, with the work or result on the same line as its mark.
+    function steps() {
+      const title = (y, name, note) =>
+        t(6, y-3, name, 18, '', 'start') + detail(6, y+17, note, 'start')
+      const result = (y, mark, name) => arrow(450, y) + mark(464, y) + t(485, y+6, name, 17, '', 'start')
+      const fork = y => path('M207 ' + y + 'h32q10 0 10 -10v-1q0 -10 10 -10H450') +
+        path('M239 ' + y + 'q10 0 10 10v1q0 10 10 10H450')
+
+      const first = title(60, 'First attempt', 'Exercise + homework') +
+        fork(60) + dot(207, 60, 'var(--paper)', 6) +
+        detail(350, 29, '2 of 2 practice') + detail(350, 71, 'Missing practice') +
+        result(39, unlocked, 'Unlocked') + result(81, locked, 'Locked') +
+        detail(547, 87, '· not graded', 'start')
+
+      const attempt = title(152, 'At the checkpoint', 'Unlocked skill') +
+        fork(152) + unlocked(207, 152) +
+        result(131, passed, 'Passed') + detail(546, 137, '· stays passed', 'start') +
+        result(173, notYet, 'Not yet')
+
+      const review = title(252, 'Revision', 'At a review session') +
+        path('M217 231H405q10 0 10 10v1q0 10 10 10H450', dashed) +
+        path('M217 273H405q10 0 10 -10v-1q0 -10 10 -10', dashed) +
+        locked(207, 231) + notYet(207, 273) +
+        detail(315, 221, 'Make up missed practice') + detail(315, 263, 'Redo the missed skill') +
+        result(252, unlocked, 'Unlocked')
+      return figure(292, first + attempt + review)
+    }
+
+    // Only completed revision returns to Unlocked. Both reasons for review
+    // enter the same return path from opposite directions along the bottom.
+    function simpleLoop() {
+      const first = path('M62 54H404') + arrow(404, 54) +
+        path('M62 54V144q0 16 16 16H148') + arrow(148, 160) +
+        dot(62, 54, 'var(--paper)', 6) + t(62, 31, 'Practice', 18) +
+        detail(185, 43, '2 of 2 practice') + detail(76, 118, 'Missing practice', 'start') +
+        locked(162, 160) + t(162, 189, 'Locked', 18) + detail(162, 207, 'not graded')
+
+      const attempt = unlocked(418, 54) + t(418, 31, 'Unlocked', 18) +
+        path('M429 54H596') + arrow(596, 54) + passed(610, 54) + t(610, 31, 'Passed', 18) +
+        path('M418 65V92', dashed) + arrow(418, 92, 90) +
+        notYet(418, 106) + t(438, 112, 'Not yet', 18, '', 'start')
+
+      const review = path('M172 160H262q16 0 16 -16', dashed) + arrow(226, 160) +
+        path('M418 117V144q0 16 -16 16H294q-16 0 -16 -16', dashed) + arrow(348, 160, 180) +
+        path('M278 144V70q0 -16 16 -16', dashed) + arrow(278, 77, -90) +
+        dot(278, 106, 'var(--paper)', 6) + t(292, 112, 'Revision', 18, '', 'start')
+      return figure(222, first + attempt + review)
+    }
+
+    function timeline() {
+      const alt = 'The exercise and homework unlock a first attempt. Locked attempts are not graded. ' +
+        'An unlocked skill can earn Passed or Not yet. Passed stays passed. At a review session, ' +
+        'make up missing practice for a locked skill or redo a skill marked Not yet to unlock it.'
+      return '<section class="study"><h2 class="cap">A · Three steps</h2>' +
+        chart(alt) + '<p>After revision, try the skill at the next Checkpoint Session.</p></section>' +
+        '<section class="study"><h2 class="cap">B · One loop</h2>' +
+        chart(alt) + '<p>Complete the exercise and homework to unlock the first attempt.</p>' +
+        '<p>At a review session, make up missed practice or redo the skill to unlock the next attempt.</p></section>'
+    }
+    function draw() {
+      const [separate, combined] = page.querySelectorAll('.study .drawing')
+      separate.innerHTML = steps()
+      combined.innerHTML = simpleLoop()
+    }
+    build()
+  </script>
+</body>
+</html>
