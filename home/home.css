@@ -45,7 +45,7 @@ h3 {font:400 19px/1.2 var(--roman)}
 .link {color:var(--azure);font-weight:600}
 .link:hover {text-decoration:underline}
 .info {border-block:1px solid var(--divider);padding:12px 0;margin:16px 0 14px}
-.info p+p {margin-top:6px}
+.info p+p, figcaption p+p {margin-top:6px}
 strong {font-weight:600;color:var(--ink)}
 .hours-title {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .hours-title span {color:var(--sub);font-size:15px}
@@ -121,7 +121,6 @@ svg, img {display:block}
 .drawing text {font-family:var(--roman); font-weight:400; fill:var(--ink)}
 .drawing .axis {font:300 15px var(--sans); fill:var(--bodytext)}
 .drawing .route {fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round}
-figcaption {color:var(--bodytext)}
 
 .sessions {border-top:1px solid var(--divider); margin-top:14px; padding-top:14px}
 .timeline {isolation:isolate;display:flex; justify-content:space-between; list-style:none; position:relative; margin:10px 0}
