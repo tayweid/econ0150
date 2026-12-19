@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Checkpoint states</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="checkpoint-states.html" aria-current="page">Checkpoint states</a>
+    <a href="home-view.html">Home view</a>
+    <a href="unlock-studies.html">Unlock studies</a>
+    <a href="session-line.html">Session line</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Checkpoint states"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    function timeline() {
+      return '<section class="study"><h2 class="cap">At the checkpoint</h2>' +
+        chart('Practice leads to Unlocked if both items are complete, otherwise Locked. ' +
+          'Only an unlocked skill can earn Passed or Not yet. Locked attempts are not graded. ' +
+          'Locked and Not yet both lead to revision. Complete the missing work to return ' +
+          'unlocked at the next session. Otherwise the skill returns locked.') +
+        '<p>Complete the exercise and homework to unlock your first attempt.</p>' +
+        '<p>Review session · Walk through any missed work for full credit.</p></section>'
+    }
+
+    function draw(el) {
+      const dashed = 'stroke-dasharray="5 5"'
+      const branch = (d, x, y, angle, style = '') => path(d, style) + arrow(x, y, angle)
+      const square = (x, y, fill) =>
+        '<rect x="' + (x-11) + '" y="' + (y-11) + '" width="22" height="22" rx="3" ' +
+        'stroke="currentColor" stroke-width="2" fill="var(--' + fill + ')"/>'
+
+      // Both forks enter the same squares. The outer fork is the first attempt.
+      const practice =
+        branch('M98 144V66Q98 50 114 50H355', 355, 50, 0) +
+        branch('M98 144V222Q98 238 114 238H355', 355, 238, 0) +
+        dot(98, 144, 'var(--paper)', 6) +
+        t(83, 142, 'Practice', 18, '', 'end') + t(83, 161, 'First attempt', 14, 'axis', 'end') +
+        t(218, 38, '2 of 2 practice', 15, 'axis') + t(218, 261, 'Missing practice', 15, 'axis')
+
+      const revision =
+        branch('M274 144V110Q274 94 290 94H322Q330 94 336 88L358 64', 358, 64, -48, dashed) +
+        branch('M274 144V178Q274 194 290 194H322Q330 194 336 200L358 224', 358, 224, 48, dashed) +
+        dot(274, 144, 'var(--paper)', 6) +
+        t(259, 142, 'Revision', 18, '', 'end') + t(259, 161, 'Reattempts', 14, 'axis', 'end') +
+        t(259, 99, 'Complete', 15, 'axis', 'end') + t(259, 199, 'Incomplete', 15, 'axis', 'end')
+
+      // Passed leaves on its own line. The other two paths meet on the right.
+      const outcomes =
+        branch('M381 50H595', 595, 50, 0) + sq(610, 50, 11) + t(610, 27, 'Passed', 18) +
+        branch('M370 61V82Q370 98 386 98H505', 505, 98, 0, dashed) +
+        path('M520 109V128Q520 144 504 144', dashed) +
+        path('M381 238H504Q520 238 520 222V160Q520 144 504 144', dashed) + arrow(452, 238) +
+        branch('M504 144H290', 290, 144, 180, dashed) +
+        '<g color="var(--amber)">' + square(520, 98, 'amber-pale') + '</g>' +
+        t(542, 104, 'Not yet', 18, '', 'start')
+
+      const checkpoint =
+        square(370, 50, 'pale') + t(370, 27, 'Unlocked', 18) +
+        '<g color="var(--ink)">' + sq(370, 238, 11) + '</g>' +
+        t(370, 267, 'Locked', 18) + t(370, 285, 'not graded', 14, 'axis')
+
+      el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 302">' +
+        practice + revision + outcomes + checkpoint + '</svg>'
+    }
+    build()
+  </script>
+</body>
+</html>
