@@ -55,6 +55,39 @@
   const overview = document.querySelector('#overview')
   const lesson = document.querySelector('#lesson')
 
+  // Keep Home usable independently of the course reader and remember the tab across blocks.
+  function initTabs() {
+    const list = overview.querySelector('[role="tablist"]')
+    const tabs = [...list.querySelectorAll('[role="tab"]')]
+    function activate(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected
+        tab.setAttribute('aria-selected', String(active))
+        tab.tabIndex = active ? 0 : -1
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active
+      }
+    }
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => activate(tab))
+      tab.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return
+        let next
+        switch (event.key) {
+          case 'ArrowRight': next = (index + 1) % tabs.length; break
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break
+          case 'Home': next = 0; break
+          case 'End': next = tabs.length - 1; break
+          default: return
+        }
+        event.preventDefault()
+        activate(tabs[next])
+        tabs[next].focus()
+      })
+    }
+    activate(tabs[0])
+    list.hidden = false
+  }
+
   function node(tag, className, text) {
     const el = document.createElement(tag)
     if (className) el.className = className
@@ -202,8 +235,9 @@
     strip.hidden = false
   }
 
+  initTabs()
   start().catch(error => {
     console.error('Course blocks unavailable', error)
-    topic.textContent = 'Open the course overview for all six Parts.'
+    topic.textContent = 'Course blocks unavailable. Reload to try again.'
   })
 })()
