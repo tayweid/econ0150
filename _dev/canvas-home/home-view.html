@@ -68,17 +68,17 @@
     const locked=(x,y)=>g('var(--ink)',sq(x,y,R-1))
 
     const studies=[
-     {name:'Back through practice',note:'Passed leaves to the right. Not yet goes down and round, and rejoins the practice line on the way in: revision is practice again.',
+     {name:'The way back',note:'Practice leads to the checkpoint. Passed leaves to the right. Not yet goes round through a review session and back to the checkpoint.',
       draw(el,w){
-       const k=w/656,y=62,xE=44*k,xH=152*k,xC=410*k,xL=xC-104*k,xP=w-52*k,y2=y+72,yN=y+40,yR=y+46
+       const k=w/656,y=42,xC=w/2,xL=xC-104*k,x0=xC-250*k,xP=xC+250*k,y2=y+72,yN=y+40,yR=y+46
        let out=blue(
-        path('M'+xE+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
+        path('M'+x0+' '+y+'H'+(xC-R-3))+arrow(xC-R-3,y)+
         path('M'+(xC+R)+' '+y+'H'+(xP-R-3))+arrow(xP-R-3,y)+
         path('M'+xC+' '+(y+R)+'V'+(y2-C)+'a'+C+' '+C+' 0 0 1 -'+C+' '+C+'H'+(xL+C)+'a'+C+' '+C+' 0 0 1 -'+C+' -'+C+'V'+(y+C)+'a'+C+' '+C+' 0 0 1 '+C+' -'+C,dashed)+
-        arrow(xL,y+23,-90)+dot(xL,yR)+osq(xC,y,R))
-       out+=notyet(xC,yN)+practice(xE,xH,y)+passed(xP,y)
-       out+=t(xC,y-R-10,'Checkpoint',F+1)
-       out+=t(xC+R+8,yN+5,'Not yet',F,'','start')+t(xC+R+8,yN+23,'try it again',FS,'axis','start')
+        arrow(xL,y+23,-90)+dot(x0,y)+dot(xL,yR)+osq(xC,y,R)+sq(xP,y,R))
+       out+=notyet(xC,yN)
+       out+=t(x0-6,y-16,'Practice',F,'','start')+t(xC,y-R-10,'Checkpoint',F+1)+t(xP+R,y-R-10,'Passed',F+1,'','end')
+       out+=t(xC+R+8,yN+5,'Not yet',F,'','start')
        out+=t(xL-13,yR-3,'Review',F,'','end')+t(xL-13,yR+15,'session',F,'','end')
        svg(el,w,y2+12,out)
       }},
@@ -96,22 +96,22 @@
        out+=key(x0,y+62,['new that session','still open from earlier'])
        svg(el,w,y+70,out)
       }},
-     {name:'Three rows',note:'One row per case. If practice is missing, the skill is locked at that session. A first attempt needs the exercise and the homework. Another attempt also needs the missed skill redone. The review session is where any of it is made up.',
+     {name:'Two pairs of rows',note:'First attempt: with practice missing the skill is locked; with the exercise and homework done it is unlocked. Reattempts: before revision the skill is locked; once the missed skill is redone it is unlocked. The review session is where missed work is made up.',
       draw(el,w){
-       const k=w/656,xs=[214*k,318*k,422*k],xS=w-104*k,x1=176*k,rows=[52,92,132]
+       const k=w/656,xs=[236*k,336*k,436*k],xS=w-104*k,x1=198*k,rows=[50,84,134,168]
        let out=t(xs[0],18,'Exercise',F)+t(xs[1],18,'Homework',F)+t(xs[2],18,'Revision',F)+t(xS,18,'Skill',F)
-       const row=(y,name,marks,ok)=>{
-        let s=t(0,y+5,name,F,'','start')
-        s+=g(ok?'var(--azure)':'var(--faint)',path('M'+x1+' '+y+'H'+(xS-R-4))+arrow(xS-R-4,y))
+       const row=(y,marks,ok)=>{
+        let s=g(ok?'var(--azure)':'var(--faint)',path('M'+x1+' '+y+'H'+(xS-R-4))+arrow(xS-R-4,y))
         marks.forEach((m,i)=>{if(m)s+=(m>0?done:missing)(xs[i],y)})
-        s+=(ok?open_:locked)(xS,y)+t(xS+R+9,y+5,ok?'unlocked':'locked',FS,'axis','start')
-        return s
+        return s+(ok?open_:locked)(xS,y)+t(xS+R+9,y+5,ok?'unlocked':'locked',FS,'axis','start')
        }
-       out+=row(rows[0],'Something missing',[1,-1,0],false)
-       out+=row(rows[1],'First attempt',[1,1,0],true)
-       out+=row(rows[2],'Another attempt',[1,1,1],true)
+       out+=row(rows[0],[1,-1,0],false)+row(rows[1],[1,1,0],true)
+       out+=row(rows[2],[1,1,-1],false)+row(rows[3],[1,1,1],true)
+       // one label per pair
+       const pair=(a,b,name,needs)=>g('var(--sub)',path('M'+(x1-14)+' '+(a-7)+'h-6V'+(b+7)+'h6','style="stroke-width:1.2"'))+t(x1-30,(a+b)/2-2,name,F,'','end')+t(x1-30,(a+b)/2+16,needs,13.5,'axis','end')
+       out+=pair(rows[0],rows[1],'First attempt','2 of 2 practice')+pair(rows[2],rows[3],'Reattempts','2 of 2 practice + Revise')
        // the review session covers everything on the bottom row
-       const by=rows[2]+15,a=xs[0]-16,b=xs[2]+16,mid=(a+b)/2
+       const by=rows[3]+15,a=xs[0]-16,b=xs[2]+16,mid=(a+b)/2
        out+=g('var(--sub)',path('M'+a+' '+by+'v6H'+b+'v-6','style="stroke-width:1.2"'))
        out+='<text x="'+mid+'" y="'+(by+27)+'" text-anchor="middle" font-size="'+F+'">Review session<tspan class="axis" font-size="'+FS+'" dx="9">walk through your missed work with a TA</tspan></text>'
        svg(el,w,by+36,out)
@@ -122,8 +122,7 @@
      const p=active().part
      const fig=(i,cap)=>'<div class="cap">'+cap+'</div><div class="drawing" role="img" aria-label="'+esc(studies[i].note)+'" data-v="'+i+'"></div>'
      return fig(0,'How a skill is passed')+'<div class="rule"></div>'+fig(2,'What unlocks a skill')+'<div class="rule"></div>'+fig(1,'Checkpoint Sessions')+
-     '<div class="pair"><div><div class="cap">Due before '+meetings[p]+'</div>'+practiceRows()+'</div>'+
-     '<div><div class="cap">On the table '+meetings[p]+'</div><p>Part '+p+' skills for the first time, and any Part '+(p-1)+' skill you still need.</p>'+revisits()+'</div></div>'
+     '<div class="ontable"><div class="cap">On the table '+meetings[p]+'</div><p>Part '+p+' first attempts, and reattempts for any Part '+(p-1)+' skill you still need.</p></div>'
     }
     // course.js hands over the first drawing; all three figures are drawn.
     function draw(){
