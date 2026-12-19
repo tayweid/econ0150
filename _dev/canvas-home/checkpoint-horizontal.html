@@ -42,28 +42,28 @@
 
       // The first fork ends at the actual checkpoint states. Only Unlocked
       // branches again. The lower line goes straight through to review.
-      const first = stage(444, 652, '1 · First attempt') +
-        path('M550 152V100q0 -14 -14 -14H406') + arrow(406, 86, 180) +
-        path('M550 152V204q0 14 -14 14H406') + arrow(406, 218, 180) +
-        dot(550, 152, 'var(--paper)', 6) +
-        t(564, 148, 'Exercise', 16, '', 'start') + t(564, 167, '+ homework', 16, '', 'start') +
-        detail(480, 74, '2 of 2 practice') + detail(480, 206, 'Missing practice') +
-        square(392, 86, 'azure', 'pale') + t(392, 65, 'Unlocked', 17) +
-        '<g color="var(--ink)">' + sq(392, 218, 10) + '</g>' +
-        t(392, 247, 'Locked', 17) + detail(392, 265, 'not graded')
+      const first = stage(4, 212, '1 · First attempt') +
+        path('M106 152V100q0 -14 14 -14H250') + arrow(250, 86) +
+        path('M106 152V204q0 14 14 14H250') + arrow(250, 218) +
+        dot(106, 152, 'var(--paper)', 6) +
+        t(92, 148, 'Exercise', 16, '', 'end') + t(92, 167, '+ homework', 16, '', 'end') +
+        detail(176, 74, '2 of 2 practice') + detail(176, 206, 'Missing practice') +
+        square(264, 86, 'azure', 'pale') + t(264, 65, 'Unlocked', 17) +
+        '<g color="var(--ink)">' + sq(264, 218, 10) + '</g>' +
+        t(264, 247, 'Locked', 17) + detail(264, 265, 'not graded')
 
-      const attempt = stage(210, 430, '2 · At the checkpoint') +
-        path('M381 86H252') + arrow(252, 86, 180) +
-        sq(238, 86, 10) + t(238, 65, 'Passed', 17) +
-        path('M392 97V138q0 14 -14 14H252') + arrow(252, 152, 180) +
-        square(238, 152, 'amber', 'amber-pale') + t(238, 131, 'Not yet', 17)
+      const attempt = stage(226, 446, '2 · At the checkpoint') +
+        path('M275 86H404') + arrow(404, 86) +
+        sq(418, 86, 10) + t(418, 65, 'Passed', 17) +
+        path('M264 97V138q0 14 14 14H404') + arrow(404, 152) +
+        square(418, 152, 'amber', 'amber-pale') + t(418, 131, 'Not yet', 17)
 
-      const review = stage(4, 196, '3 · Revision') +
-        path('M227 152H96q-14 0 -14 14V204q0 14 14 14H382', dashed) +
-        arrow(110, 152, 180) + arrow(110, 218, 180) +
-        detail(153, 140, 'Redo the skill') + detail(230, 206, 'Make up missed practice') +
-        dot(82, 185, 'var(--paper)', 6) +
-        t(68, 181, 'Review', 17, '', 'end') + t(68, 200, 'session', 17, '', 'end')
+      const review = stage(460, 652, '3 · Revision') +
+        path('M429 152H560q14 0 14 14V204q0 14 -14 14H274', dashed) +
+        arrow(546, 152) + arrow(546, 218) +
+        detail(503, 140, 'Redo the skill') + detail(426, 206, 'Make up missed practice') +
+        dot(574, 185, 'var(--paper)', 6) +
+        t(588, 181, 'Review', 17, '', 'start') + t(588, 200, 'session', 17, '', 'start')
 
       el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 282">' +
         first + attempt + review + '</svg>'
