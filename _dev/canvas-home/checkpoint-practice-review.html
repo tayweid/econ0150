@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECON 0150 · Practice and review</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="skill.css">
+</head>
+<body>
+  <nav aria-label="Design session">
+    <a href="checkpoint-practice-review.html" aria-current="page">Practice and review</a>
+    <a href="checkpoint-horizontal.html">Horizontal sequence</a>
+    <a href="checkpoint-comparison.html">Three steps and loop</a>
+    <a href="home-view.html">Home view</a>
+    <label><input id="dark" type="checkbox"> Dark mode</label>
+  </nav>
+  <main id="dated-study">
+    <div class="eda" aria-label="Checkpoint sequence"></div>
+  </main>
+  <script src="sample-data.js"></script>
+  <script src="course.js"></script>
+  <script>
+    function timeline() {
+      const alt = 'First attempt. Complete the exercise and homework to unlock the skill. ' +
+        'Missing practice leaves it locked and it will not be graded. ' +
+        'At the checkpoint, an unlocked skill can earn Passed or Not yet. ' +
+        'Revision. At a review session, redo a skill marked Not yet or make up missing practice for a locked skill. ' +
+        'Completing the review unlocks the skill for the next session.'
+      return '<section class="study">' + chart(alt) +
+        '<p>After revision, try the skill at the next Checkpoint Session. A passed skill stays passed.</p></section>'
+    }
+
+    function draw(el) {
+      const square = (x, y, color, fill) =>
+        '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" rx="3" ' +
+        'stroke="var(--' + color + ')" stroke-width="2" fill="var(--' + fill + ')"/>'
+      const detail = (x, y, name) => t(x, y, name, 15, 'axis')
+      const dashed = 'stroke-dasharray="5 5"'
+
+      // The first T splits practice into the two checkpoint states.
+      const practice =
+        path('M106 122H232M274 46H246q-14 0 -14 14V184q0 14 14 14H274') +
+        arrow(274, 46) + arrow(274, 198) +
+        dot(106, 122, 'var(--paper)', 6) +
+        t(92, 118, 'Exercise', 16, '', 'end') + t(92, 137, '+ homework', 16, '', 'end') +
+        detail(169, 110, '2 of 2 practice') + detail(169, 144, 'Missing practice')
+
+      const checkpoint =
+        square(288, 46, 'azure', 'pale') + t(288, 25, 'Unlocked', 17) +
+        path('M299 46H596') + arrow(596, 46) +
+        sq(610, 46, 10) + t(610, 25, 'Passed', 17) +
+        path('M288 57V108') + arrow(288, 108, 90) +
+        square(288, 122, 'amber', 'amber-pale') + t(288, 152, 'Not yet', 17) +
+        '<g color="var(--ink)">' + sq(288, 198, 10) + '</g>' +
+        t(288, 227, 'Locked', 17) + detail(288, 245, 'not graded')
+
+      // The second T joins both reasons for review on the way to the next attempt.
+      const review =
+        path('M299 122H330q14 0 14 14V184q0 14 -14 14H299', dashed) +
+        path('M344 160H596', dashed) + arrow(596, 160) +
+        detail(433, 148, 'Redo the skill') + detail(433, 182, 'Make up missed practice') +
+        dot(526, 160, 'var(--paper)', 6) +
+        t(526, 125, 'Review', 17) + t(526, 144, 'session', 17) +
+        square(610, 160, 'azure', 'pale') + t(610, 190, 'Unlocked', 17)
+
+      el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 260">' +
+        practice + checkpoint + review + '</svg>'
+    }
+    build()
+  </script>
+</body>
+</html>
