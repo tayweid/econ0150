@@ -38,33 +38,33 @@
       const detail = (x, y, name) => t(x, y, name, 15, 'axis')
       const dashed = 'stroke-dasharray="5 5"'
 
-      // The first T splits practice into the two checkpoint states.
+      // Practice continues straight to Unlocked, with a drop to Locked.
       const practice =
-        path('M106 122H232M274 46H246q-14 0 -14 14V184q0 14 14 14H274') +
-        arrow(274, 46) + arrow(274, 198) +
-        dot(106, 122, 'var(--paper)', 6) +
-        t(92, 118, 'Exercise', 16, '', 'end') + t(92, 137, '+ homework', 16, '', 'end') +
-        detail(169, 110, '2 of 2 practice') + detail(169, 144, 'Missing practice')
+        path('M106 46H274M232 46V204q0 14 14 14H274') +
+        arrow(274, 46) + arrow(274, 218) +
+        dot(106, 46, 'var(--paper)', 6) +
+        t(92, 42, 'Exercise', 16, '', 'end') + t(92, 61, '+ homework', 16, '', 'end') +
+        detail(169, 34, '2 of 2 practice') + detail(169, 68, 'Missing practice')
 
+      // Both outcomes are 96 units from the center of Unlocked.
       const checkpoint =
         square(288, 46, 'azure', 'pale') + t(288, 25, 'Unlocked', 17) +
-        path('M299 46H596') + arrow(596, 46) +
-        sq(610, 46, 10) + t(610, 25, 'Passed', 17) +
-        path('M288 57V108') + arrow(288, 108, 90) +
-        square(288, 122, 'amber', 'amber-pale') + t(288, 152, 'Not yet', 17) +
-        '<g color="var(--ink)">' + sq(288, 198, 10) + '</g>' +
-        t(288, 227, 'Locked', 17) + detail(288, 245, 'not graded')
+        path('M299 46H370') + arrow(370, 46) +
+        sq(384, 46, 10) + t(384, 25, 'Passed', 17) +
+        path('M288 57V100') + arrow(288, 100, 90) +
+        t(288, 121, 'Not yet', 17) + square(288, 142, 'amber', 'amber-pale') +
+        '<g color="var(--ink)">' + sq(288, 218, 10) + '</g>' +
+        t(288, 247, 'Locked', 17) + detail(288, 265, 'not graded')
 
-      // The second T joins both reasons for review on the way to the next attempt.
+      // The review path starts halfway between Not yet and Locked.
       const review =
-        path('M299 122H330q14 0 14 14V184q0 14 -14 14H299', dashed) +
-        path('M344 160H596', dashed) + arrow(596, 160) +
-        detail(433, 148, 'Redo the skill') + detail(433, 182, 'Make up missed practice') +
-        dot(526, 160, 'var(--paper)', 6) +
-        t(526, 125, 'Review', 17) + t(526, 144, 'session', 17) +
-        square(610, 160, 'azure', 'pale') + t(610, 190, 'Unlocked', 17)
+        path('M288 153V208M288 180H596', dashed) + arrow(596, 180) +
+        detail(389, 168, 'Redo the skill') + detail(389, 202, 'Make up missed practice') +
+        dot(492, 180, 'var(--paper)', 6) +
+        t(492, 145, 'Review', 17) + t(492, 164, 'session', 17) +
+        square(610, 180, 'azure', 'pale') + t(610, 210, 'Unlocked', 17)
 
-      el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 260">' +
+      el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 656 280">' +
         practice + checkpoint + review + '</svg>'
     }
     build()
