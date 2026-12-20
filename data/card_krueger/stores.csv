@@ -1,0 +1,821 @@
+store,state,chain,wave,fte
+PA-46,PA,Burger King,before,40.5
+PA-46,PA,Burger King,after,24.0
+PA-49,PA,KFC,before,13.75
+PA-49,PA,KFC,after,11.5
+PA-506,PA,KFC,before,8.5
+PA-506,PA,KFC,after,10.5
+PA-56,PA,Wendy's,before,34.0
+PA-56,PA,Wendy's,after,20.0
+PA-61,PA,Wendy's,before,24.0
+PA-61,PA,Wendy's,after,35.5
+PA-62,PA,Wendy's,before,20.5
+PA-62,PA,Wendy's,after,
+PA-445,PA,Burger King,before,70.5
+PA-445,PA,Burger King,after,29.0
+PA-451,PA,Burger King,before,23.5
+PA-451,PA,Burger King,after,36.5
+PA-455,PA,KFC,before,11.0
+PA-455,PA,KFC,after,11.0
+PA-458,PA,KFC,before,9.0
+PA-458,PA,KFC,after,8.5
+PA-462,PA,Roy Rogers,before,15.5
+PA-462,PA,Roy Rogers,after,17.5
+PA-468,PA,Burger King,before,58.0
+PA-468,PA,Burger King,after,29.0
+PA-469,PA,Burger King,before,26.5
+PA-469,PA,Burger King,after,30.5
+PA-470,PA,Burger King,before,28.5
+PA-470,PA,Burger King,after,26.0
+PA-474,PA,Burger King,before,13.5
+PA-474,PA,Burger King,after,18.0
+PA-481,PA,KFC,before,16.75
+PA-481,PA,KFC,after,20.0
+PA-483,PA,KFC,before,9.5
+PA-483,PA,KFC,after,13.5
+PA-487,PA,Roy Rogers,before,15.0
+PA-487,PA,Roy Rogers,after,19.0
+PA-488,PA,Roy Rogers,before,29.5
+PA-488,PA,Roy Rogers,after,15.5
+PA-489,PA,Roy Rogers,before,18.5
+PA-489,PA,Roy Rogers,after,14.5
+PA-490,PA,Roy Rogers,before,20.25
+PA-490,PA,Roy Rogers,after,14.0
+PA-493,PA,Roy Rogers,before,36.0
+PA-493,PA,Roy Rogers,after,19.0
+PA-495,PA,Roy Rogers,before,21.0
+PA-495,PA,Roy Rogers,after,21.0
+PA-496,PA,Roy Rogers,before,20.5
+PA-496,PA,Roy Rogers,after,18.0
+PA-499,PA,Wendy's,before,19.0
+PA-499,PA,Wendy's,after,20.5
+PA-509,PA,Roy Rogers,before,14.0
+PA-509,PA,Roy Rogers,after,13.5
+PA-515,PA,Roy Rogers,before,19.0
+PA-515,PA,Roy Rogers,after,17.5
+PA-37,PA,Burger King,before,32.5
+PA-37,PA,Burger King,after,25.5
+PA-39,PA,Burger King,before,19.0
+PA-39,PA,Burger King,after,15.5
+PA-40,PA,Burger King,before,27.0
+PA-40,PA,Burger King,after,25.5
+PA-41,PA,Burger King,before,19.5
+PA-41,PA,Burger King,after,27.0
+PA-42,PA,Burger King,before,24.0
+PA-42,PA,Burger King,after,16.0
+PA-45,PA,Burger King,before,18.0
+PA-45,PA,Burger King,after,19.0
+PA-47,PA,Burger King,before,
+PA-47,PA,Burger King,after,24.5
+PA-48,PA,Burger King,before,19.0
+PA-48,PA,Burger King,after,25.0
+PA-50,PA,KFC,before,14.0
+PA-50,PA,KFC,after,17.0
+PA-51,PA,KFC,before,10.5
+PA-51,PA,KFC,after,16.5
+PA-57,PA,Wendy's,before,38.0
+PA-57,PA,Wendy's,after,20.0
+PA-58,PA,Wendy's,before,23.5
+PA-58,PA,Wendy's,after,18.0
+PA-59,PA,Wendy's,before,10.5
+PA-59,PA,Wendy's,after,12.0
+PA-60,PA,Wendy's,before,25.0
+PA-60,PA,Wendy's,after,25.0
+PA-407,PA,KFC,before,11.0
+PA-407,PA,KFC,after,11.0
+PA-430,PA,Burger King,before,36.5
+PA-430,PA,Burger King,after,27.0
+PA-432,PA,Burger King,before,52.5
+PA-432,PA,Burger King,after,34.0
+PA-433,PA,Burger King,before,29.0
+PA-433,PA,Burger King,after,25.0
+PA-434,PA,Burger King,before,45.0
+PA-434,PA,Burger King,after,37.5
+PA-435,PA,Burger King,before,22.75
+PA-435,PA,Burger King,after,21.0
+PA-438,PA,KFC,before,7.5
+PA-438,PA,KFC,after,9.5
+PA-440,PA,Wendy's,before,15.5
+PA-440,PA,Wendy's,after,18.0
+PA-441,PA,Wendy's,before,38.0
+PA-441,PA,Wendy's,after,18.0
+PA-443,PA,Wendy's,before,17.5
+PA-443,PA,Wendy's,after,19.0
+PA-444,PA,Wendy's,before,25.0
+PA-444,PA,Wendy's,after,31.5
+PA-446,PA,Burger King,before,
+PA-446,PA,Burger King,after,23.0
+PA-448,PA,Burger King,before,21.0
+PA-448,PA,Burger King,after,24.5
+PA-449,PA,Burger King,before,15.5
+PA-449,PA,Burger King,after,27.5
+PA-450,PA,Burger King,before,15.5
+PA-450,PA,Burger King,after,34.5
+PA-454,PA,KFC,before,8.5
+PA-454,PA,KFC,after,14.0
+PA-459,PA,Roy Rogers,before,18.0
+PA-459,PA,Roy Rogers,after,15.0
+PA-466,PA,Wendy's,before,20.75
+PA-466,PA,Wendy's,after,23.0
+PA-471,PA,Burger King,before,39.0
+PA-471,PA,Burger King,after,26.5
+PA-472,PA,Burger King,before,41.5
+PA-472,PA,Burger King,after,23.5
+PA-473,PA,Burger King,before,22.5
+PA-473,PA,Burger King,after,35.5
+PA-475,PA,Burger King,before,32.0
+PA-475,PA,Burger King,after,21.0
+PA-476,PA,Burger King,before,24.0
+PA-476,PA,Burger King,after,23.0
+PA-477,PA,Burger King,before,26.0
+PA-477,PA,Burger King,after,20.0
+PA-478,PA,Burger King,before,48.5
+PA-478,PA,Burger King,after,27.0
+PA-485,PA,KFC,before,8.5
+PA-485,PA,KFC,after,13.0
+PA-491,PA,Roy Rogers,before,18.5
+PA-491,PA,Roy Rogers,after,0.0
+PA-492,PA,Roy Rogers,before,13.0
+PA-492,PA,Roy Rogers,after,13.5
+PA-497,PA,Wendy's,before,22.5
+PA-497,PA,Wendy's,after,
+PA-498,PA,Wendy's,before,28.0
+PA-498,PA,Wendy's,after,26.75
+PA-501,PA,Burger King,before,24.5
+PA-501,PA,Burger King,after,43.5
+PA-503,PA,Burger King,before,18.5
+PA-503,PA,Burger King,after,41.25
+PA-510,PA,Roy Rogers,before,23.5
+PA-510,PA,Roy Rogers,after,14.25
+PA-511,PA,Roy Rogers,before,15.0
+PA-511,PA,Roy Rogers,after,12.5
+PA-514,PA,Roy Rogers,before,18.0
+PA-514,PA,Roy Rogers,after,34.0
+PA-516,PA,Roy Rogers,before,20.25
+PA-516,PA,Roy Rogers,after,10.0
+PA-521,PA,Burger King,before,15.5
+PA-521,PA,Burger King,after,14.0
+PA-522,PA,Burger King,before,21.0
+PA-522,PA,Burger King,after,17.5
+NJ-113,NJ,Burger King,before,15.0
+NJ-113,NJ,Burger King,after,27.0
+NJ-123,NJ,Burger King,before,15.0
+NJ-123,NJ,Burger King,after,21.5
+NJ-135,NJ,Roy Rogers,before,24.0
+NJ-135,NJ,Roy Rogers,after,23.0
+NJ-138,NJ,Roy Rogers,before,19.25
+NJ-138,NJ,Roy Rogers,after,21.5
+NJ-153,NJ,Burger King,before,21.5
+NJ-153,NJ,Burger King,after,34.5
+NJ-181,NJ,KFC,before,9.5
+NJ-181,NJ,KFC,after,10.5
+NJ-191,NJ,Wendy's,before,44.0
+NJ-191,NJ,Wendy's,after,16.5
+NJ-231,NJ,Burger King,before,
+NJ-231,NJ,Burger King,after,23.0
+NJ-236,NJ,Burger King,before,21.0
+NJ-236,NJ,Burger King,after,38.0
+NJ-254,NJ,Wendy's,before,28.0
+NJ-254,NJ,Wendy's,after,36.0
+NJ-255,NJ,Wendy's,before,10.0
+NJ-255,NJ,Wendy's,after,16.0
+NJ-294,NJ,Burger King,before,20.5
+NJ-294,NJ,Burger King,after,20.5
+NJ-306,NJ,Roy Rogers,before,25.5
+NJ-306,NJ,Roy Rogers,after,19.0
+NJ-311,NJ,Wendy's,before,19.0
+NJ-311,NJ,Wendy's,after,53.0
+NJ-315,NJ,Burger King,before,16.5
+NJ-315,NJ,Burger King,after,16.5
+NJ-335,NJ,Burger King,before,17.0
+NJ-335,NJ,Burger King,after,16.5
+NJ-372,NJ,Burger King,before,27.5
+NJ-372,NJ,Burger King,after,45.0
+NJ-6,NJ,Roy Rogers,before,5.0
+NJ-6,NJ,Roy Rogers,after,8.0
+NJ-14,NJ,KFC,before,16.0
+NJ-14,NJ,KFC,after,15.5
+NJ-26,NJ,Burger King,before,41.5
+NJ-26,NJ,Burger King,after,24.0
+NJ-27,NJ,KFC,before,13.0
+NJ-27,NJ,KFC,after,7.5
+NJ-30,NJ,KFC,before,10.0
+NJ-30,NJ,KFC,after,7.5
+NJ-31,NJ,KFC,before,15.0
+NJ-31,NJ,KFC,after,18.5
+NJ-33,NJ,Roy Rogers,before,26.0
+NJ-33,NJ,Roy Rogers,after,16.5
+NJ-36,NJ,Wendy's,before,18.0
+NJ-36,NJ,Wendy's,after,33.5
+NJ-77,NJ,Roy Rogers,before,35.0
+NJ-77,NJ,Roy Rogers,after,37.0
+NJ-78,NJ,Roy Rogers,before,21.0
+NJ-78,NJ,Roy Rogers,after,18.0
+NJ-81,NJ,Wendy's,before,34.5
+NJ-81,NJ,Wendy's,after,26.5
+NJ-82,NJ,Wendy's,before,18.25
+NJ-82,NJ,Wendy's,after,33.0
+NJ-83,NJ,Wendy's,before,24.5
+NJ-83,NJ,Wendy's,after,
+NJ-85,NJ,Burger King,before,20.0
+NJ-85,NJ,Burger King,after,20.5
+NJ-89,NJ,Burger King,before,16.0
+NJ-89,NJ,Burger King,after,24.5
+NJ-94,NJ,KFC,before,17.5
+NJ-94,NJ,KFC,after,16.0
+NJ-103,NJ,Wendy's,before,20.5
+NJ-103,NJ,Wendy's,after,
+NJ-112,NJ,Wendy's,before,20.0
+NJ-112,NJ,Wendy's,after,23.5
+NJ-128,NJ,KFC,before,12.25
+NJ-128,NJ,KFC,after,13.0
+NJ-129,NJ,Roy Rogers,before,33.0
+NJ-129,NJ,Roy Rogers,after,20.0
+NJ-131,NJ,Roy Rogers,before,31.5
+NJ-131,NJ,Roy Rogers,after,22.0
+NJ-139,NJ,Wendy's,before,
+NJ-139,NJ,Wendy's,after,28.5
+NJ-143,NJ,Wendy's,before,18.0
+NJ-143,NJ,Wendy's,after,
+NJ-144,NJ,Wendy's,before,28.0
+NJ-144,NJ,Wendy's,after,25.5
+NJ-145,NJ,Burger King,before,16.5
+NJ-145,NJ,Burger King,after,18.0
+NJ-147,NJ,Burger King,before,14.75
+NJ-147,NJ,Burger King,after,9.0
+NJ-148,NJ,Burger King,before,23.5
+NJ-148,NJ,Burger King,after,26.5
+NJ-151,NJ,Burger King,before,10.0
+NJ-151,NJ,Burger King,after,0.0
+NJ-152,NJ,Burger King,before,46.5
+NJ-152,NJ,Burger King,after,23.75
+NJ-157,NJ,KFC,before,15.5
+NJ-157,NJ,KFC,after,18.0
+NJ-161,NJ,Roy Rogers,before,24.5
+NJ-161,NJ,Roy Rogers,after,36.0
+NJ-163,NJ,Roy Rogers,before,24.0
+NJ-163,NJ,Roy Rogers,after,21.0
+NJ-164,NJ,Roy Rogers,before,23.0
+NJ-164,NJ,Roy Rogers,after,15.5
+NJ-165,NJ,Wendy's,before,28.0
+NJ-165,NJ,Wendy's,after,22.5
+NJ-169,NJ,Burger King,before,32.5
+NJ-169,NJ,Burger King,after,27.0
+NJ-170,NJ,Burger King,before,23.0
+NJ-170,NJ,Burger King,after,34.0
+NJ-187,NJ,Roy Rogers,before,17.0
+NJ-187,NJ,Roy Rogers,after,16.75
+NJ-190,NJ,Roy Rogers,before,30.0
+NJ-190,NJ,Roy Rogers,after,26.0
+NJ-196,NJ,Wendy's,before,21.5
+NJ-196,NJ,Wendy's,after,18.0
+NJ-197,NJ,Burger King,before,32.0
+NJ-197,NJ,Burger King,after,20.5
+NJ-234,NJ,Burger King,before,8.0
+NJ-234,NJ,Burger King,after,15.0
+NJ-240,NJ,Roy Rogers,before,35.5
+NJ-240,NJ,Roy Rogers,after,25.5
+NJ-241,NJ,Roy Rogers,before,31.5
+NJ-241,NJ,Roy Rogers,after,
+NJ-242,NJ,Roy Rogers,before,33.0
+NJ-242,NJ,Roy Rogers,after,20.0
+NJ-245,NJ,Roy Rogers,before,22.0
+NJ-245,NJ,Roy Rogers,after,18.0
+NJ-259,NJ,Burger King,before,23.0
+NJ-259,NJ,Burger King,after,26.5
+NJ-268,NJ,Burger King,before,23.0
+NJ-268,NJ,Burger King,after,23.25
+NJ-271,NJ,KFC,before,8.5
+NJ-271,NJ,KFC,after,10.5
+NJ-272,NJ,KFC,before,12.5
+NJ-272,NJ,KFC,after,12.0
+NJ-274,NJ,KFC,before,9.5
+NJ-274,NJ,KFC,after,9.5
+NJ-276,NJ,KFC,before,13.0
+NJ-276,NJ,KFC,after,15.5
+NJ-296,NJ,Burger King,before,17.0
+NJ-296,NJ,Burger King,after,14.5
+NJ-299,NJ,KFC,before,9.0
+NJ-299,NJ,KFC,after,14.0
+NJ-301,NJ,KFC,before,19.0
+NJ-301,NJ,KFC,after,6.5
+NJ-320,NJ,KFC,before,11.5
+NJ-320,NJ,KFC,after,10.0
+NJ-321,NJ,KFC,before,13.0
+NJ-321,NJ,KFC,after,11.5
+NJ-324,NJ,Roy Rogers,before,48.0
+NJ-324,NJ,Roy Rogers,after,46.5
+NJ-326,NJ,Roy Rogers,before,45.5
+NJ-326,NJ,Roy Rogers,after,26.5
+NJ-330,NJ,Wendy's,before,15.0
+NJ-330,NJ,Wendy's,after,16.0
+NJ-334,NJ,Burger King,before,18.0
+NJ-334,NJ,Burger King,after,13.0
+NJ-349,NJ,Roy Rogers,before,21.0
+NJ-349,NJ,Roy Rogers,after,14.0
+NJ-354,NJ,Wendy's,before,20.5
+NJ-354,NJ,Wendy's,after,15.5
+NJ-356,NJ,Wendy's,before,20.5
+NJ-356,NJ,Wendy's,after,18.0
+NJ-357,NJ,Wendy's,before,17.5
+NJ-357,NJ,Wendy's,after,27.0
+NJ-371,NJ,Burger King,before,27.5
+NJ-371,NJ,Burger King,after,27.0
+NJ-373,NJ,Burger King,before,24.0
+NJ-373,NJ,Burger King,after,29.5
+NJ-375,NJ,Burger King,before,34.0
+NJ-375,NJ,Burger King,after,16.5
+NJ-378,NJ,Burger King,before,18.0
+NJ-378,NJ,Burger King,after,31.5
+NJ-381,NJ,Burger King,before,24.0
+NJ-381,NJ,Burger King,after,27.5
+NJ-403,NJ,Roy Rogers,before,
+NJ-403,NJ,Roy Rogers,after,25.5
+NJ-406,NJ,Wendy's,before,33.5
+NJ-406,NJ,Wendy's,after,32.0
+NJ-407,NJ,Wendy's,before,12.0
+NJ-407,NJ,Wendy's,after,14.5
+NJ-409,NJ,Burger King,before,35.0
+NJ-409,NJ,Burger King,after,10.5
+NJ-1,NJ,Burger King,before,35.0
+NJ-1,NJ,Burger King,after,44.0
+NJ-2,NJ,Burger King,before,16.0
+NJ-2,NJ,Burger King,after,15.5
+NJ-3,NJ,KFC,before,15.5
+NJ-3,NJ,KFC,after,10.5
+NJ-4,NJ,Roy Rogers,before,19.0
+NJ-4,NJ,Roy Rogers,after,24.0
+NJ-5,NJ,Roy Rogers,before,24.0
+NJ-5,NJ,Roy Rogers,after,29.0
+NJ-8,NJ,Wendy's,before,
+NJ-8,NJ,Wendy's,after,30.5
+NJ-9,NJ,Burger King,before,36.0
+NJ-9,NJ,Burger King,after,20.0
+NJ-10,NJ,Burger King,before,29.0
+NJ-10,NJ,Burger King,after,26.5
+NJ-11,NJ,Burger King,before,29.0
+NJ-11,NJ,Burger King,after,27.0
+NJ-12,NJ,Burger King,before,21.25
+NJ-12,NJ,Burger King,after,26.5
+NJ-13,NJ,KFC,before,15.5
+NJ-13,NJ,KFC,after,10.5
+NJ-15,NJ,Roy Rogers,before,19.5
+NJ-15,NJ,Roy Rogers,after,18.0
+NJ-16,NJ,Roy Rogers,before,21.0
+NJ-16,NJ,Roy Rogers,after,18.5
+NJ-17,NJ,Roy Rogers,before,14.0
+NJ-17,NJ,Roy Rogers,after,25.5
+NJ-18,NJ,Roy Rogers,before,30.5
+NJ-18,NJ,Roy Rogers,after,32.0
+NJ-19,NJ,Burger King,before,23.5
+NJ-19,NJ,Burger King,after,33.0
+NJ-21,NJ,KFC,before,14.0
+NJ-21,NJ,KFC,after,7.5
+NJ-22,NJ,Roy Rogers,before,14.5
+NJ-22,NJ,Roy Rogers,after,12.5
+NJ-23,NJ,Burger King,before,15.5
+NJ-23,NJ,Burger King,after,24.0
+NJ-24,NJ,Burger King,before,26.5
+NJ-24,NJ,Burger King,after,29.0
+NJ-28,NJ,KFC,before,8.0
+NJ-28,NJ,KFC,after,10.0
+NJ-29,NJ,KFC,before,5.5
+NJ-29,NJ,KFC,after,9.5
+NJ-32,NJ,Roy Rogers,before,23.25
+NJ-32,NJ,Roy Rogers,after,17.5
+NJ-34,NJ,Roy Rogers,before,15.5
+NJ-34,NJ,Roy Rogers,after,17.5
+NJ-35,NJ,Wendy's,before,32.25
+NJ-35,NJ,Wendy's,after,25.0
+NJ-38,NJ,Burger King,before,30.0
+NJ-38,NJ,Burger King,after,26.0
+NJ-63,NJ,Burger King,before,
+NJ-63,NJ,Burger King,after,24.0
+NJ-64,NJ,Burger King,before,30.5
+NJ-64,NJ,Burger King,after,22.5
+NJ-65,NJ,Burger King,before,14.0
+NJ-65,NJ,Burger King,after,
+NJ-66,NJ,Burger King,before,27.0
+NJ-66,NJ,Burger King,after,35.0
+NJ-67,NJ,Burger King,before,18.5
+NJ-67,NJ,Burger King,after,17.75
+NJ-68,NJ,Burger King,before,38.0
+NJ-68,NJ,Burger King,after,24.5
+NJ-69,NJ,Burger King,before,16.5
+NJ-69,NJ,Burger King,after,16.5
+NJ-70,NJ,Burger King,before,50.0
+NJ-70,NJ,Burger King,after,30.0
+NJ-71,NJ,Burger King,before,20.5
+NJ-71,NJ,Burger King,after,39.0
+NJ-73,NJ,KFC,before,6.5
+NJ-73,NJ,KFC,after,17.0
+NJ-75,NJ,KFC,before,13.5
+NJ-75,NJ,KFC,after,12.5
+NJ-76,NJ,Roy Rogers,before,28.0
+NJ-76,NJ,Roy Rogers,after,38.5
+NJ-79,NJ,Roy Rogers,before,21.5
+NJ-79,NJ,Roy Rogers,after,20.0
+NJ-80,NJ,Wendy's,before,
+NJ-80,NJ,Wendy's,after,21.0
+NJ-84,NJ,Burger King,before,24.0
+NJ-84,NJ,Burger King,after,32.0
+NJ-86,NJ,Burger King,before,20.5
+NJ-86,NJ,Burger King,after,19.0
+NJ-87,NJ,Burger King,before,
+NJ-87,NJ,Burger King,after,20.0
+NJ-88,NJ,Burger King,before,23.5
+NJ-88,NJ,Burger King,after,26.5
+NJ-91,NJ,Burger King,before,23.0
+NJ-91,NJ,Burger King,after,19.0
+NJ-92,NJ,Burger King,before,17.0
+NJ-92,NJ,Burger King,after,20.0
+NJ-93,NJ,Burger King,before,20.5
+NJ-93,NJ,Burger King,after,22.5
+NJ-95,NJ,KFC,before,23.5
+NJ-95,NJ,KFC,after,10.0
+NJ-96,NJ,KFC,before,9.5
+NJ-96,NJ,KFC,after,12.5
+NJ-97,NJ,KFC,before,10.0
+NJ-97,NJ,KFC,after,11.0
+NJ-98,NJ,KFC,before,14.0
+NJ-98,NJ,KFC,after,12.5
+NJ-99,NJ,Roy Rogers,before,85.0
+NJ-99,NJ,Roy Rogers,after,59.0
+NJ-101,NJ,Roy Rogers,before,15.0
+NJ-101,NJ,Roy Rogers,after,19.0
+NJ-102,NJ,Roy Rogers,before,21.5
+NJ-102,NJ,Roy Rogers,after,15.5
+NJ-104,NJ,Wendy's,before,53.0
+NJ-104,NJ,Wendy's,after,19.0
+NJ-105,NJ,Burger King,before,24.0
+NJ-105,NJ,Burger King,after,26.5
+NJ-106,NJ,Burger King,before,20.5
+NJ-106,NJ,Burger King,after,17.5
+NJ-107,NJ,Burger King,before,14.5
+NJ-107,NJ,Burger King,after,20.5
+NJ-108,NJ,Burger King,before,25.0
+NJ-108,NJ,Burger King,after,28.0
+NJ-111,NJ,Roy Rogers,before,27.0
+NJ-111,NJ,Roy Rogers,after,30.25
+NJ-114,NJ,Burger King,before,22.5
+NJ-114,NJ,Burger King,after,44.0
+NJ-115,NJ,Burger King,before,36.5
+NJ-115,NJ,Burger King,after,17.5
+NJ-116,NJ,Burger King,before,17.25
+NJ-116,NJ,Burger King,after,31.0
+NJ-118,NJ,Burger King,before,21.5
+NJ-118,NJ,Burger King,after,31.0
+NJ-119,NJ,Burger King,before,24.5
+NJ-119,NJ,Burger King,after,28.5
+NJ-120,NJ,Burger King,before,19.0
+NJ-120,NJ,Burger King,after,19.0
+NJ-122,NJ,Burger King,before,25.0
+NJ-122,NJ,Burger King,after,41.0
+NJ-124,NJ,Burger King,before,16.0
+NJ-124,NJ,Burger King,after,28.0
+NJ-125,NJ,KFC,before,19.0
+NJ-125,NJ,KFC,after,9.5
+NJ-130,NJ,Roy Rogers,before,22.75
+NJ-130,NJ,Roy Rogers,after,25.0
+NJ-132,NJ,Roy Rogers,before,35.0
+NJ-132,NJ,Roy Rogers,after,28.0
+NJ-133,NJ,Roy Rogers,before,16.0
+NJ-133,NJ,Roy Rogers,after,16.0
+NJ-134,NJ,Roy Rogers,before,21.0
+NJ-134,NJ,Roy Rogers,after,22.75
+NJ-136,NJ,Roy Rogers,before,26.75
+NJ-136,NJ,Roy Rogers,after,
+NJ-137,NJ,Roy Rogers,before,30.5
+NJ-137,NJ,Roy Rogers,after,32.0
+NJ-140,NJ,Wendy's,before,23.0
+NJ-140,NJ,Wendy's,after,27.5
+NJ-141,NJ,Wendy's,before,21.5
+NJ-141,NJ,Wendy's,after,25.5
+NJ-142,NJ,Wendy's,before,36.5
+NJ-142,NJ,Wendy's,after,60.5
+NJ-146,NJ,Burger King,before,23.0
+NJ-146,NJ,Burger King,after,20.5
+NJ-149,NJ,Burger King,before,14.0
+NJ-149,NJ,Burger King,after,16.0
+NJ-150,NJ,Burger King,before,17.25
+NJ-150,NJ,Burger King,after,25.0
+NJ-156,NJ,Burger King,before,18.5
+NJ-156,NJ,Burger King,after,13.0
+NJ-158,NJ,KFC,before,8.5
+NJ-158,NJ,KFC,after,9.0
+NJ-159,NJ,KFC,before,14.0
+NJ-159,NJ,KFC,after,16.5
+NJ-162,NJ,Roy Rogers,before,23.0
+NJ-162,NJ,Roy Rogers,after,21.0
+NJ-166,NJ,Wendy's,before,29.0
+NJ-166,NJ,Wendy's,after,21.5
+NJ-168,NJ,Burger King,before,19.0
+NJ-168,NJ,Burger King,after,20.0
+NJ-171,NJ,Burger King,before,21.0
+NJ-171,NJ,Burger King,after,21.25
+NJ-172,NJ,Burger King,before,17.0
+NJ-172,NJ,Burger King,after,21.5
+NJ-173,NJ,Burger King,before,36.0
+NJ-173,NJ,Burger King,after,31.0
+NJ-174,NJ,Burger King,before,25.0
+NJ-174,NJ,Burger King,after,33.0
+NJ-176,NJ,Burger King,before,29.5
+NJ-176,NJ,Burger King,after,37.75
+NJ-178,NJ,KFC,before,22.0
+NJ-178,NJ,KFC,after,9.0
+NJ-179,NJ,KFC,before,11.0
+NJ-179,NJ,KFC,after,11.0
+NJ-180,NJ,KFC,before,13.5
+NJ-180,NJ,KFC,after,12.75
+NJ-182,NJ,KFC,before,13.5
+NJ-182,NJ,KFC,after,10.5
+NJ-183,NJ,KFC,before,18.0
+NJ-183,NJ,KFC,after,22.0
+NJ-185,NJ,KFC,before,9.5
+NJ-185,NJ,KFC,after,8.0
+NJ-186,NJ,Roy Rogers,before,24.0
+NJ-186,NJ,Roy Rogers,after,25.0
+NJ-189,NJ,Roy Rogers,before,14.5
+NJ-189,NJ,Roy Rogers,after,12.5
+NJ-192,NJ,Wendy's,before,29.0
+NJ-192,NJ,Wendy's,after,22.5
+NJ-193,NJ,Wendy's,before,10.5
+NJ-193,NJ,Wendy's,after,11.5
+NJ-195,NJ,Wendy's,before,18.0
+NJ-195,NJ,Wendy's,after,23.5
+NJ-198,NJ,Burger King,before,
+NJ-198,NJ,Burger King,after,30.0
+NJ-199,NJ,KFC,before,9.0
+NJ-199,NJ,KFC,after,16.5
+NJ-200,NJ,Burger King,before,33.0
+NJ-200,NJ,Burger King,after,29.0
+NJ-201,NJ,Burger King,before,19.5
+NJ-201,NJ,Burger King,after,30.0
+NJ-202,NJ,Burger King,before,41.0
+NJ-202,NJ,Burger King,after,22.5
+NJ-203,NJ,Burger King,before,17.0
+NJ-203,NJ,Burger King,after,24.0
+NJ-204,NJ,Burger King,before,18.25
+NJ-204,NJ,Burger King,after,21.75
+NJ-207,NJ,KFC,before,17.0
+NJ-207,NJ,KFC,after,13.5
+NJ-208,NJ,Roy Rogers,before,32.0
+NJ-208,NJ,Roy Rogers,after,24.0
+NJ-209,NJ,Roy Rogers,before,26.0
+NJ-209,NJ,Roy Rogers,after,28.5
+NJ-210,NJ,Wendy's,before,11.5
+NJ-210,NJ,Wendy's,after,10.0
+NJ-211,NJ,Burger King,before,21.0
+NJ-211,NJ,Burger King,after,23.5
+NJ-212,NJ,Burger King,before,22.75
+NJ-212,NJ,Burger King,after,30.5
+NJ-213,NJ,Burger King,before,18.5
+NJ-213,NJ,Burger King,after,24.75
+NJ-214,NJ,Burger King,before,20.0
+NJ-214,NJ,Burger King,after,22.5
+NJ-215,NJ,Burger King,before,18.0
+NJ-215,NJ,Burger King,after,28.0
+NJ-216,NJ,KFC,before,10.5
+NJ-216,NJ,KFC,after,14.0
+NJ-217,NJ,KFC,before,10.5
+NJ-217,NJ,KFC,after,9.0
+NJ-218,NJ,KFC,before,11.0
+NJ-218,NJ,KFC,after,9.5
+NJ-219,NJ,KFC,before,10.5
+NJ-219,NJ,KFC,after,15.5
+NJ-220,NJ,KFC,before,12.5
+NJ-220,NJ,KFC,after,12.0
+NJ-221,NJ,KFC,before,18.0
+NJ-221,NJ,KFC,after,11.5
+NJ-222,NJ,Roy Rogers,before,17.0
+NJ-222,NJ,Roy Rogers,after,12.5
+NJ-223,NJ,Roy Rogers,before,15.0
+NJ-223,NJ,Roy Rogers,after,16.0
+NJ-225,NJ,Roy Rogers,before,19.5
+NJ-225,NJ,Roy Rogers,after,28.5
+NJ-226,NJ,Wendy's,before,13.0
+NJ-226,NJ,Wendy's,after,15.0
+NJ-228,NJ,Wendy's,before,20.25
+NJ-228,NJ,Wendy's,after,23.5
+NJ-229,NJ,Burger King,before,26.0
+NJ-229,NJ,Burger King,after,30.5
+NJ-230,NJ,Burger King,before,15.5
+NJ-230,NJ,Burger King,after,26.5
+NJ-232,NJ,Burger King,before,24.0
+NJ-232,NJ,Burger King,after,27.0
+NJ-233,NJ,Burger King,before,25.5
+NJ-233,NJ,Burger King,after,21.5
+NJ-235,NJ,Burger King,before,14.5
+NJ-235,NJ,Burger King,after,
+NJ-237,NJ,Burger King,before,21.5
+NJ-237,NJ,Burger King,after,21.5
+NJ-238,NJ,KFC,before,14.0
+NJ-238,NJ,KFC,after,37.5
+NJ-239,NJ,KFC,before,20.0
+NJ-239,NJ,KFC,after,11.5
+NJ-243,NJ,Roy Rogers,before,22.5
+NJ-243,NJ,Roy Rogers,after,21.0
+NJ-244,NJ,Roy Rogers,before,30.0
+NJ-244,NJ,Roy Rogers,after,28.0
+NJ-247,NJ,Wendy's,before,24.0
+NJ-247,NJ,Wendy's,after,24.0
+NJ-248,NJ,Wendy's,before,22.0
+NJ-248,NJ,Wendy's,after,23.0
+NJ-249,NJ,Burger King,before,13.0
+NJ-249,NJ,Burger King,after,19.0
+NJ-250,NJ,KFC,before,5.0
+NJ-250,NJ,KFC,after,7.0
+NJ-253,NJ,Roy Rogers,before,13.5
+NJ-253,NJ,Roy Rogers,after,14.0
+NJ-257,NJ,Burger King,before,28.0
+NJ-257,NJ,Burger King,after,
+NJ-258,NJ,Burger King,before,18.0
+NJ-258,NJ,Burger King,after,32.0
+NJ-260,NJ,Burger King,before,24.0
+NJ-260,NJ,Burger King,after,22.0
+NJ-262,NJ,Burger King,before,16.5
+NJ-262,NJ,Burger King,after,14.25
+NJ-264,NJ,Burger King,before,7.0
+NJ-264,NJ,Burger King,after,16.5
+NJ-265,NJ,Burger King,before,11.0
+NJ-265,NJ,Burger King,after,0.0
+NJ-267,NJ,Burger King,before,19.5
+NJ-267,NJ,Burger King,after,47.5
+NJ-269,NJ,KFC,before,10.0
+NJ-269,NJ,KFC,after,15.5
+NJ-273,NJ,KFC,before,13.0
+NJ-273,NJ,KFC,after,10.5
+NJ-275,NJ,KFC,before,10.0
+NJ-275,NJ,KFC,after,7.0
+NJ-277,NJ,KFC,before,12.5
+NJ-277,NJ,KFC,after,11.0
+NJ-278,NJ,KFC,before,8.0
+NJ-278,NJ,KFC,after,8.5
+NJ-282,NJ,Roy Rogers,before,12.0
+NJ-282,NJ,Roy Rogers,after,0.0
+NJ-284,NJ,Roy Rogers,before,20.5
+NJ-284,NJ,Roy Rogers,after,15.0
+NJ-285,NJ,Roy Rogers,before,18.5
+NJ-285,NJ,Roy Rogers,after,13.5
+NJ-286,NJ,Roy Rogers,before,11.5
+NJ-286,NJ,Roy Rogers,after,12.5
+NJ-287,NJ,Roy Rogers,before,15.0
+NJ-287,NJ,Roy Rogers,after,12.5
+NJ-288,NJ,Roy Rogers,before,13.0
+NJ-288,NJ,Roy Rogers,after,12.5
+NJ-289,NJ,Roy Rogers,before,10.0
+NJ-289,NJ,Roy Rogers,after,10.0
+NJ-290,NJ,Wendy's,before,17.0
+NJ-290,NJ,Wendy's,after,13.5
+NJ-291,NJ,Wendy's,before,17.0
+NJ-291,NJ,Wendy's,after,16.0
+NJ-292,NJ,Wendy's,before,20.5
+NJ-292,NJ,Wendy's,after,23.5
+NJ-295,NJ,Burger King,before,15.5
+NJ-295,NJ,Burger King,after,
+NJ-297,NJ,Burger King,before,19.5
+NJ-297,NJ,Burger King,after,34.0
+NJ-303,NJ,Roy Rogers,before,30.5
+NJ-303,NJ,Roy Rogers,after,32.5
+NJ-304,NJ,Roy Rogers,before,23.0
+NJ-304,NJ,Roy Rogers,after,21.5
+NJ-305,NJ,Roy Rogers,before,13.0
+NJ-305,NJ,Roy Rogers,after,20.0
+NJ-307,NJ,Roy Rogers,before,30.25
+NJ-307,NJ,Roy Rogers,after,43.5
+NJ-310,NJ,Wendy's,before,18.0
+NJ-310,NJ,Wendy's,after,17.5
+NJ-312,NJ,Burger King,before,10.0
+NJ-312,NJ,Burger King,after,7.0
+NJ-313,NJ,Burger King,before,19.5
+NJ-313,NJ,Burger King,after,
+NJ-314,NJ,Burger King,before,17.0
+NJ-314,NJ,Burger King,after,22.0
+NJ-316,NJ,Burger King,before,25.5
+NJ-316,NJ,Burger King,after,22.0
+NJ-317,NJ,Burger King,before,6.0
+NJ-317,NJ,Burger King,after,7.0
+NJ-318,NJ,KFC,before,11.5
+NJ-318,NJ,KFC,after,14.0
+NJ-319,NJ,KFC,before,8.5
+NJ-319,NJ,KFC,after,27.0
+NJ-322,NJ,Roy Rogers,before,18.5
+NJ-322,NJ,Roy Rogers,after,18.5
+NJ-325,NJ,Roy Rogers,before,15.5
+NJ-325,NJ,Roy Rogers,after,11.5
+NJ-333,NJ,Burger King,before,14.25
+NJ-333,NJ,Burger King,after,16.0
+NJ-336,NJ,Burger King,before,38.0
+NJ-336,NJ,Burger King,after,25.0
+NJ-337,NJ,Burger King,before,24.75
+NJ-337,NJ,Burger King,after,30.5
+NJ-339,NJ,Burger King,before,23.0
+NJ-339,NJ,Burger King,after,11.5
+NJ-340,NJ,Burger King,before,24.0
+NJ-340,NJ,Burger King,after,25.5
+NJ-341,NJ,KFC,before,7.5
+NJ-341,NJ,KFC,after,9.5
+NJ-343,NJ,KFC,before,15.0
+NJ-343,NJ,KFC,after,11.5
+NJ-346,NJ,KFC,before,9.25
+NJ-346,NJ,KFC,after,12.0
+NJ-348,NJ,Roy Rogers,before,11.25
+NJ-348,NJ,Roy Rogers,after,0.0
+NJ-350,NJ,Roy Rogers,before,16.5
+NJ-350,NJ,Roy Rogers,after,17.0
+NJ-351,NJ,Roy Rogers,before,18.75
+NJ-351,NJ,Roy Rogers,after,24.0
+NJ-352,NJ,Roy Rogers,before,13.5
+NJ-352,NJ,Roy Rogers,after,
+NJ-353,NJ,Roy Rogers,before,21.75
+NJ-353,NJ,Roy Rogers,after,
+NJ-355,NJ,Wendy's,before,13.5
+NJ-355,NJ,Wendy's,after,13.5
+NJ-359,NJ,Burger King,before,15.0
+NJ-359,NJ,Burger King,after,17.0
+NJ-360,NJ,Burger King,before,17.5
+NJ-360,NJ,Burger King,after,28.0
+NJ-361,NJ,Burger King,before,17.5
+NJ-361,NJ,Burger King,after,21.5
+NJ-362,NJ,KFC,before,
+NJ-362,NJ,KFC,after,30.0
+NJ-363,NJ,KFC,before,15.5
+NJ-363,NJ,KFC,after,19.5
+NJ-364,NJ,KFC,before,16.5
+NJ-364,NJ,KFC,after,20.0
+NJ-366,NJ,Roy Rogers,before,13.5
+NJ-366,NJ,Roy Rogers,after,14.5
+NJ-368,NJ,Wendy's,before,13.0
+NJ-368,NJ,Wendy's,after,14.5
+NJ-369,NJ,Burger King,before,11.5
+NJ-369,NJ,Burger King,after,0.0
+NJ-370,NJ,Burger King,before,29.05
+NJ-370,NJ,Burger King,after,31.5
+NJ-376,NJ,Burger King,before,13.0
+NJ-376,NJ,Burger King,after,11.5
+NJ-377,NJ,Burger King,before,18.0
+NJ-377,NJ,Burger King,after,20.0
+NJ-379,NJ,Burger King,before,30.0
+NJ-379,NJ,Burger King,after,34.0
+NJ-380,NJ,Burger King,before,20.5
+NJ-380,NJ,Burger King,after,25.0
+NJ-383,NJ,Burger King,before,10.0
+NJ-383,NJ,Burger King,after,10.0
+NJ-384,NJ,Burger King,before,
+NJ-384,NJ,Burger King,after,18.0
+NJ-385,NJ,Burger King,before,26.0
+NJ-385,NJ,Burger King,after,25.0
+NJ-386,NJ,Burger King,before,12.5
+NJ-386,NJ,Burger King,after,23.0
+NJ-391,NJ,KFC,before,19.5
+NJ-391,NJ,KFC,after,17.5
+NJ-393,NJ,KFC,before,12.0
+NJ-393,NJ,KFC,after,23.0
+NJ-396,NJ,Roy Rogers,before,36.0
+NJ-396,NJ,Roy Rogers,after,26.0
+NJ-397,NJ,Roy Rogers,before,21.0
+NJ-397,NJ,Roy Rogers,after,16.5
+NJ-398,NJ,Roy Rogers,before,24.5
+NJ-398,NJ,Roy Rogers,after,35.5
+NJ-399,NJ,Roy Rogers,before,20.0
+NJ-399,NJ,Roy Rogers,after,31.0
+NJ-400,NJ,Roy Rogers,before,26.5
+NJ-400,NJ,Roy Rogers,after,23.0
+NJ-401,NJ,Roy Rogers,before,15.0
+NJ-401,NJ,Roy Rogers,after,22.5
+NJ-402,NJ,Roy Rogers,before,19.0
+NJ-402,NJ,Roy Rogers,after,21.5
+NJ-405,NJ,Roy Rogers,before,17.5
+NJ-405,NJ,Roy Rogers,after,12.0
+NJ-410,NJ,Burger King,before,20.5
+NJ-410,NJ,Burger King,after,20.5
+NJ-411,NJ,Burger King,before,21.0
+NJ-411,NJ,Burger King,after,25.0
+NJ-412,NJ,KFC,before,10.5
+NJ-412,NJ,KFC,after,8.5
+NJ-413,NJ,Burger King,before,23.0
+NJ-413,NJ,Burger King,after,13.0
+NJ-414,NJ,Burger King,before,23.0
+NJ-414,NJ,Burger King,after,21.5
+NJ-415,NJ,Burger King,before,29.0
+NJ-415,NJ,Burger King,after,23.0
+NJ-417,NJ,Burger King,before,21.0
+NJ-417,NJ,Burger King,after,25.5
+NJ-418,NJ,Burger King,before,41.5
+NJ-418,NJ,Burger King,after,21.5
+NJ-419,NJ,KFC,before,12.0
+NJ-419,NJ,KFC,after,9.5
+NJ-421,NJ,KFC,before,33.0
+NJ-421,NJ,KFC,after,36.5
+NJ-422,NJ,KFC,before,6.5
+NJ-422,NJ,KFC,after,16.0
+NJ-423,NJ,KFC,before,9.0
+NJ-423,NJ,KFC,after,23.75
+NJ-424,NJ,KFC,before,9.75
+NJ-424,NJ,KFC,after,17.5
+NJ-426,NJ,Roy Rogers,before,24.5
+NJ-426,NJ,Roy Rogers,after,20.5
+NJ-427,NJ,Wendy's,before,14.0
+NJ-427,NJ,Wendy's,after,20.5
+NJ-428,NJ,Wendy's,before,19.5
+NJ-428,NJ,Wendy's,after,25.0
