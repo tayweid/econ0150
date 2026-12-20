@@ -1,0 +1,159 @@
+---
+format:
+  revealjs:
+    css: ../../Part_A/projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../../Part_A/projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ B4 | Comparison groups ++}
+
+---
+
+## {++ Did we lose a tenth of a worker? ++}
+
+<p class="subheader">{++ Our paired change was +0.47 FTE. Try subtracting the rounded means below. ++}</p>
+
+| {++ State ++} | {++ Before ++} | {++ After ++} | {++ Change ++} |
+|:---|---:|---:|---:|
+| {++ NJ ++} | {++ 20.44 ++} | {++ 21.03 ++} | {++ +0.59 ++} |
+| {++ PA ++} | {++ 23.33 ++} | {++ 21.17 ++} | {++ −2.16 ++} |
+
+. . .
+
+{++ Which restaurants went into each column? ++}
+
+---
+
+## {++ 77 before and 77 after ++}
+
+<p class="subheader">{++ Does that guarantee 77 Pennsylvania pairs? ++}</p>
+
+| {++ State ++} | {++ Both waves ++} | {++ Before only ++} | {++ After only ++} |
+|:---|---:|---:|---:|
+| {++ PA ++} | {++ 75 ++} | {++ 2 ++} | {++ 2 ++} |
+| {++ NJ ++} | {++ 309 ++} | {++ 12 ++} | {++ 10 ++} |
+
+. . .
+
+{++ Find a store with only one measurement. What would happen if we filled its blank with a zero? ++}
+
+---
+
+## {++ Two ways to compute a change ++}
+
+<p class="subheader">{++ Use unrounded means, then round the result. ++}</p>
+
+| {++ Sample ++} | {++ NJ ++} | {++ PA ++} | {++ NJ minus PA ++} |
+|:---|---:|---:|---:|
+| {++ Measured in each wave ++} | {++ +0.588 ++} | {++ −2.166 ++} | {++ +2.754 ++} |
+| {++ Same stores twice ++} | {++ +0.467 ++} | {++ −2.283 ++} | {++ +2.750 ++} |
+
+. . .
+
+{++ Why are the last two numbers so close? Would they have to be? ++}
+
+---
+
+## Economic Theory
+<p class="subheader">A minimum wage is a price floor in the labor market.</p>
+
+![](../../parts/part-0/i/fig_minimum_wage.png)
+
+---
+
+## {++ What would have happened without the law? ++}
+
+<p class="subheader">{++ Suppose New Jersey had followed Pennsylvania’s change. ++}</p>
+
+{++ Start from **20.43** FTE for the matched New Jersey stores. ++}
+
+. . .
+
+{++ Subtract **2.28** FTE. That gives **18.15** FTE. ++}
+
+. . .
+
+{++ Which number describes a New Jersey we never observed? ++}
+
+---
+
+## {++ The missing observation ++}
+
+<p class="subheader">{++ The dashed line assumes parallel trends without the increase. ++}</p>
+
+![](../figures/counterfactual.png)
+
+---
+
+## {++ Would you use Pennsylvania? ++}
+
+<p class="subheader">{++ A single wave before the increase gives us a level. Can it give us a trend? ++}</p>
+
+{++ What if demand fell in eastern Pennsylvania for a separate reason? ++}
+
+. . .
+
+{++ Would that make our estimate too large or too small? ++}
+
+. . .
+
+{++ What would you want to know from earlier years? ++}
+
+---
+
+## Theory vs. Evidence
+<p class="subheader">The data told a different story.</p>
+
+. . .
+
+**Theory prediction**
+
+- higher minimum wage → lower employment
+
+. . .
+
+**Data showed**
+
+- no decrease in employment {++ relative to Pennsylvania ++}
+
+---
+
+## {++ Card and Krueger ++} {.center}
+
+<br><br>
+
+*"Contrary to the central prediction of the textbook model... we find no evidence that the rise in New Jersey's minimum wage reduced employment."*
+
+<br>
+
+Card and Krueger (1994)
+
+---
+
+## {++ Project B ++}
+
+<p class="subheader">{++ One slide. Three minutes to present. Two minutes for questions. ++}</p>
+
+{++ Point to the two groups. Who made it into each? ++}
+
+. . .
+
+{++ Tell us the size and direction of the difference, in units. ++}
+
+. . .
+
+{++ What would have to be true for your comparison to answer the economic question? ++}

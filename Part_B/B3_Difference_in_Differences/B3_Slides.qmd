@@ -1,0 +1,155 @@
+---
+format:
+  revealjs:
+    css: ../../Part_A/projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../../Part_A/projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ B3 | Two changes ++}
+
+---
+
+## {++ What happened to NJ-113? ++}
+
+<p class="subheader">{++ How many distinct restaurants do these four rows represent? ++}</p>
+
+| {++ Store ++} | {++ Wave ++} | {++ FTE ++} |
+|:---|---:|---:|
+| {++ NJ-113 ++} | {++ Before ++} | {++ 15 ++} |
+| {++ NJ-113 ++} | {++ After ++} | {++ 27 ++} |
+| {++ PA-46 ++} | {++ Before ++} | {++ 40.5 ++} |
+| {++ PA-46 ++} | {++ After ++} | {++ 24 ++} |
+
+. . .
+
+{++ How would you put both measurements on one row? ++}
+
+---
+
+## Two Formats, Same Data
+
+<p class="subheader">{++ Pivot on store and wave. Keep the state in the identifier. ++}</p>
+
+| {++ Store ++} | {++ Before ++} | {++ After ++} | {++ Change ++} |
+|:---|---:|---:|---:|
+| {++ NJ-113 ++} | {++ 15 ++} | {++ 27 ++} | {++ +12 ++} |
+| {++ PA-46 ++} | {++ 40.5 ++} | {++ 24 ++} | {++ −16.5 ++} |
+
+. . .
+
+{++ We take after minus before for **every** store. What if we lack the second measurement? ++}
+
+---
+
+## {++ Did most stores grow? ++}
+
+<p class="subheader">{++ Above the diagonal, employment rose. Find NJ-113. ++}</p>
+
+![](../figures/paired.png)
+
+. . .
+
+{++ 190 grew, 176 shrank and 18 stayed the same. ++}
+
+---
+
+## {++ Which restaurants count? ++}
+
+<p class="subheader">{++ Keep stores with both measurements. A recorded zero counts. ++}</p>
+
+| {++ State ++} | {++ Surveyed ++} | {++ Matched ++} | {++ Mean change ++} |
+|:---|---:|---:|---:|
+| {++ NJ ++} | {++ 331 ++} | {++ 309 ++} | {++ +0.467 ++} |
+| {++ PA ++} | {++ 79 ++} | {++ 75 ++} | {++ −2.283 ++} |
+
+. . .
+
+{++ What happened to the Pennsylvania stores while New Jersey gained about half an FTE per store? ++}
+
+---
+
+## {++ Two changes ++}
+
+<p class="subheader">{++ The same restaurants appear at both ends of each line. ++}</p>
+
+![](../figures/changes.png)
+
+---
+
+## {++ Difference in differences ++}
+
+<p class="subheader">{++ Take New Jersey minus Pennsylvania, as in B2. ++}</p>
+
+{++ $$+0.467-(-2.283)=+2.750$$ ++}
+
+. . .
+
+{++ Employment grew by **2.75 more FTE per store** in New Jersey than in Pennsylvania. ++}
+
+. . .
+
+{++ Did the typical New Jersey store add 2.75 FTE? ++}
+
+---
+
+## {++ The same model with a different outcome ++}
+
+<p class="subheader">{++ Replace employment before the increase with each store’s change. ++}</p>
+
+{++ $$\widehat{\Delta FTE}_i=-2.283+2.750\,NJ_i$$ ++}
+
+. . .
+
+{++ What does the intercept predict? What does adding the slope give us? ++}
+
+. . .
+
+{++ The slope is the difference in changes. ++}
+
+---
+
+## {++ What does the uncertainty describe? ++}
+
+<p class="subheader">{++ Use the same independent-store calculation as in B2. ++}</p>
+
+| {++ Term ++} | {++ Estimate ++} | {++ SE ++} | {++ 95% interval ++} |
+|:---|---:|---:|---:|
+| {++ NJ ++} | {++ +2.75 ++} | {++ 1.34 ++} | {++ 0.12 to 5.38 ++} |
+
+. . .
+
+{++ A shock shared by stores in one state could move many observations together. ++}
+
+. . .
+
+{++ How many states changed their law? ++}
+
+---
+
+## {++ Which number answers which question? ++}
+
+<p class="subheader">{++ Match each estimate to its comparison. ++}</p>
+
+{++ **−2.89** FTE between states before the law. ++}
+
+. . .
+
+{++ **+0.47** FTE within New Jersey over time. ++}
+
+. . .
+
+{++ **+2.75** FTE between states in how much they changed. ++}

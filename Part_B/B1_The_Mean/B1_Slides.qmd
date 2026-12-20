@@ -1,0 +1,180 @@
+---
+format:
+  revealjs:
+    css: ../../Part_A/projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../../Part_A/projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ B1 | One prediction and two groups ++}
+
+---
+
+## {++ Back to NJ-113 ++}
+
+<p class="subheader">{++ From 15 to 27 full-time equivalents. How much did we miss by? ++}</p>
+
+{++ Give every New Jersey store the same prediction. Try zero. ++}
+
+. . .
+
+{++ For this store the error is $12-0=12$ FTE. ++}
+
+. . .
+
+{++ What number would you pick for all 309 stores? ++}
+
+---
+
+## GLM: Intercept-Only
+
+<p class="subheader">{++ A horizontal line through the changes ++}</p>
+
+$$\hat{y}_i = b$$
+
+The prediction is the same for everyone — a horizontal line at height $b$. The error for each observation is just how far it sits from that line: $\epsilon_i = y_i - b$.
+
+. . .
+
+Now imagine choosing different values of $b$. Where should the line go?
+
+---
+
+## General Linear Model (GLM)
+<p class="subheader">The General Linear Model just draws lines through data points.</p>
+
+<br>
+
+**How do we choose the line?**
+
+- We minimize the 'wrongness' of the model.
+
+. . .
+
+**Mean Squared Error**: $MSE = \frac{1}{n} \sum_i \epsilon_i^2$
+
+- This $\epsilon_i$ is just how wrong our model is for data point $i$
+
+{++ For NJ-113, predicting zero contributes $12^2=144$ to the sum. ++}
+
+---
+
+## {++ Three guesses ++}
+
+<p class="subheader">{++ Use all 309 changes. Which prediction wins? ++}</p>
+
+| {++ Prediction (FTE) ++} | {++ MSE (FTE²) ++} |
+|:---|---:|
+| {++ 0 ++} | {++ 71.426 ++} |
+| {++ 1 ++} | {++ 71.493 ++} |
+| {++ Sample mean ++} | {++ ? ++} |
+
+. . .
+
+{++ What happens to a large error when we square it? ++}
+
+---
+
+## GLM: Line Fitting and the Sample Mean
+<p class="subheader">The sample mean minimizes the MSE.</p>
+
+We minimize the MSE by choosing $b$ to be equal to the sample mean $\bar{y}$.
+
+![](../figures/prediction.png)
+
+. . .
+
+{++ At **+0.467 FTE** the mean squared error falls to **71.208 FTE²**. ++}
+
+---
+
+## {++ Why the mean? ++}
+
+<p class="subheader">{++ What do the errors around the mean add up to? ++}</p>
+
+{++ $$y_i-b=(y_i-\bar y)+(\bar y-b)$$ ++}
+
+. . .
+
+{++ $$MSE(b)=MSE(\bar y)+(\bar y-b)^2$$ ++}
+
+. . .
+
+{++ The cross term averages to zero. Moving one FTE from the mean adds one FTE² to MSE. ++}
+
+---
+
+## {++ One row of regression output ++}
+
+<p class="subheader">{++ Fit `change_fte ~ 1`. Where have you seen these numbers? ++}</p>
+
+|  | {++ Estimate ++} | {++ SE ++} | {++ t ++} | {++ p ++} |
+|:---|---:|---:|---:|---:|
+| {++ Intercept ++} | {++ 0.467 ++} | {++ 0.481 ++} | {++ 0.971 ++} | {++ 0.333 ++} |
+
+. . .
+
+{++ The intercept is the mean change. Its test against zero is our Part A test. ++}
+
+---
+
+## {++ Across the border ++}
+
+<p class="subheader">{++ How many restaurants do we have? ++}</p>
+
+{++ 820 rows in the file. ++}
+
+. . .
+
+{++ 410 stores. Each has a row for each wave. ++}
+
+. . .
+
+{++ If we select the first wave, do we have 410 employment measurements? ++}
+
+---
+
+## The Framework: Select, Transform, Encode
+
+Every visualization follows three steps:
+
+- **SELECT** — Which rows are we looking at?
+- **TRANSFORM** — How do we summarize or reshape the data?
+- **ENCODE** — How do we map values to visual elements?
+
+---
+
+## {++ Which stores are in the survey? ++}
+
+<p class="subheader">{++ Select the first wave. Count stores in each chain and state. ++}</p>
+
+![](../figures/counts.png)
+
+---
+
+## {++ Whose share? ++}
+
+<p class="subheader">{++ 136 New Jersey Burger Kings. What goes in the denominator? ++}</p>
+
+{++ Of the 331 New Jersey stores, **41%** are Burger Kings. ++}
+
+. . .
+
+{++ Of the 171 Burger Kings, **80%** are in New Jersey. ++}
+
+. . .
+
+{++ What would we predict for a store if we knew its state? ++}

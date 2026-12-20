@@ -1,0 +1,153 @@
+---
+format:
+  revealjs:
+    css: ../../Part_A/projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../../Part_A/projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ B2 | A gap between means ++}
+
+---
+
+## {++ Before the increase ++}
+
+<p class="subheader">{++ If Pennsylvania is a good comparison, must the states start in the same place? ++}</p>
+
+{++ 331 New Jersey stores and 79 Pennsylvania stores. ++}
+
+. . .
+
+{++ We observe employment for 321 and 77. Which counts belong in the averages? ++}
+
+---
+
+## The Overlap Problem
+
+<p class="subheader">{++ Each point is one restaurant. What does the line inside the box tell us? ++}</p>
+
+![](../figures/baseline.png)
+
+---
+
+## {++ Two predictions ++}
+
+<p class="subheader">{++ Pick the best constant separately for each state. ++}</p>
+
+| {++ State ++} | {++ Stores with FTE ++} | {++ Mean FTE ++} | {++ SD ++} |
+|:---|---:|---:|---:|
+| {++ PA ++} | {++ 77 ++} | {++ 23.33 ++} | {++ 11.86 ++} |
+| {++ NJ ++} | {++ 321 ++} | {++ 20.44 ++} | {++ 9.11 ++} |
+
+. . .
+
+{++ How much lower was employment in New Jersey? ++}
+
+---
+
+## {++ One column for state ++}
+
+<p class="subheader">{++ Set NJ to 0 in Pennsylvania and 1 in New Jersey. ++}</p>
+
+{++ $$\widehat{FTE}_i=b_0+b_1 NJ_i$$ ++}
+
+. . .
+
+{++ In Pennsylvania, $b_0=23.33$. ++}
+
+. . .
+
+{++ In New Jersey, $b_0+b_1=20.44$. ++}
+
+---
+
+## {++ What is the slope? ++}
+
+<p class="subheader">{++ The same stores with the two fitted means connected. ++}</p>
+
+![](../figures/fitted.png)
+
+---
+
+## {++ Reverse the coding ++}
+
+<p class="subheader">{++ Suppose 1 means Pennsylvania. Which numbers change? ++}</p>
+
+{++ The new intercept is **20.44** FTE. ++}
+
+. . .
+
+{++ The new slope is **+2.89** FTE. ++}
+
+. . .
+
+{++ Every store gets the same prediction as before. ++}
+
+---
+
+## The Key Question
+<p class="subheader">Is the difference real or just noise?</p>
+
+The default null hypothesis is:
+
+$$H_0: \beta_1 = 0$$
+
+. . .
+
+The p-value answers: how surprising is our observed slope if the true difference is zero?
+
+---
+
+## {++ How uncertain is the gap? ++}
+
+<p class="subheader">{++ For this calculation, treat stores as independent. ++}</p>
+
+{++ $$SE(\bar y_{NJ}-\bar y_{PA})=\sqrt{\frac{s_{NJ}^2}{321}+\frac{s_{PA}^2}{77}}$$ ++}
+
+. . .
+
+{++ $$\sqrt{\frac{9.11^2}{321}+\frac{11.86^2}{77}}\approx 1.44\text{ FTE}$$ ++}
+
+. . .
+
+{++ Which state contributes more uncertainty? ++}
+
+---
+
+## {++ Read the NJ row ++}
+
+<p class="subheader">{++ HC2 gives the SE we just calculated. Use a normal curve for this test. ++}</p>
+
+| {++ Term ++} | {++ Estimate ++} | {++ SE ++} | {++ z ++} | {++ Two-sided p ++} |
+|:---|---:|---:|---:|---:|
+| {++ Intercept ++} | {++ 23.331 ++} | {++ 1.351 ++} | {++ 17.27 ++} | {++ <0.001 ++} |
+| {++ NJ ++} | {++ −2.892 ++} | {++ 1.444 ++} | {++ −2.00 ++} | {++ 0.045 ++} |
+
+. . .
+
+{++ At 5% we reject equal baseline means under this model. How can the boxes overlap so much? ++}
+
+---
+
+## {++ What did we just test? ++}
+
+<p class="subheader">{++ The law had yet to change. ++}</p>
+
+{++ A New Jersey restaurant had about **2.89 fewer FTE** on average before the increase. ++}
+
+. . .
+
+{++ Would that starting gap matter if both states lost the same number of jobs per store? ++}
