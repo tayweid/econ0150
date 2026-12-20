@@ -1,0 +1,209 @@
+---
+format:
+  revealjs:
+    css: ../projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ A2 | Sampling and the Central Limit Theorem ++}
+
+---
+
+## A Big Question
+<p class="subheader">If all we see is the sample, how do we learn about a population?</p>
+
+<br><br>
+
+. . .
+
+- In general, a population's random variables will be unobservable.
+
+. . .
+
+- If we only see a sample, what *can* we say about the population?
+
+---
+
+## Sample vs Population
+<p class="subheader">The data is a sample drawn from a population.</p>
+
+![](../../parts/part-3-1/i/sample.png)
+
+. . .
+
+$\mu$ - population mean
+
+$\sigma$ - population standard deviation
+
+---
+
+## {++ Sampling the restaurant changes ++}
+
+<p class="subheader">{++ Suppose the 309 observed changes were the entire population. ++}</p>
+
+{++ Draw 30 stores independently with replacement. Record one mean. ++}
+
+. . .
+
+{++ Repeat 5,000 times. What does one observation in the new histogram represent? ++}
+
+. . .
+
+{++ Now take 120 draws per sample. What moves? ++}
+
+---
+
+## {++ Two sampling distributions ++}
+
+<p class="subheader">{++ Each histogram contains 5,000 sample means. ++}</p>
+
+![](../figures/means.png)
+
+. . .
+
+{++ The dashed lines mark the same population mean. Compare the widths. ++}
+
+---
+
+## The Central Limit Theorem
+<p class="subheader">The distribution of sample means approximates a normal distribution as sample size increases.</p>
+
+{++ For independent draws from the same population with finite variance, we can approximate the distribution of $\bar{x}$ with a normal curve for large $n$. ++}
+
+. . .
+
+{++ Its center is $\mu$. Its standard deviation is $\sigma/\sqrt{n}$. ++}
+
+. . .
+
+{++ How much does the standard deviation change when we quadruple the sample size? ++}
+
+---
+
+## The Standard Error
+<p class="subheader">Where does $\sigma / \sqrt{n}$ come from?</p>
+
+<br>
+
+Each observation $x_i$ is drawn independently with variance $\sigma^2$, so:
+$$Var(x_1 + x_2 + \cdots + x_n) = n\sigma^2$$
+
+. . .
+
+Dividing by $n$ divides the variance by $n^2$:
+$$Var\Big(\frac{x_1 + x_2 + \cdots + x_n}{n}\Big) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$$
+
+. . .
+
+Take the square root:
+$$SD(\bar{x}) = \sqrt{\frac{\sigma^2}{n}} = \frac{\sigma}{\sqrt{n}}$$
+
+---
+
+## Assumptions
+<p class="subheader">The CLT isn't magic. There are a few conditions.</p>
+
+::: {.incremental}
+1. **Independence**: observations don't influence each other.
+2. **Identical distribution**: observations come from the same population.
+3. {++ The population has finite variance. Skew and heavy tails can require larger samples. ++}
+:::
+
+. . .
+
+{++ Would two stores with the same owner always give us independent observations? ++}
+
+---
+
+## {++ Exercise A2 ++} | Sampling Dice (n=1)
+<p class="subheader">Let's pretend we don't know the probability function for dice.</p>
+
+<br>
+
+Let's start with something simple.
+
+<br>
+
+1. Roll a die once (sample size: n=1).
+2. We'll plot the distribution of our samples.
+
+---
+
+## {++ Exercise A2 ++} | Sampling Dice (n=2)
+<p class="subheader">Now take a sample of two rolls and compute the mean.</p>
+
+<br>
+
+Next is something slightly less boring.
+
+<br>
+
+1. Roll a die twice (sample size: n=2).
+2. Calculate the mean of your two rolls.
+3. We'll plot the distribution of your sample means.
+
+---
+
+## {++ Exercise A2 ++} | Results (n=2)
+<p class="subheader">The distribution of sample means bunches in the middle.</p>
+
+![](../../parts/part-3-2/i/c_04.png)
+
+. . .
+
+<br>
+
+*> our sample means are more bunched (like a pyramid) in the middle! why?*
+
+. . .
+
+*> there are more ways to get 7/2 than 2/2!*
+
+---
+
+## {++ Exercise A2 ++} | Sampling Dice (n=30)
+<p class="subheader">Now let's really increase the sample size.</p>
+
+<br>
+
+Next is something very un-boring.
+
+<br>
+
+1. Roll a die thirty times (sample size: n=30).
+2. We'll simulate this 1,000 times and plot the distribution of sample means.
+
+---
+
+## {++ Exercise A2 ++} | Results (n=30)
+<p class="subheader">What happens when we really increase the sample size?</p>
+
+![](../../parts/part-3-2/i/c_09.png)
+
+*> the distribution of sample means gets tighter and more bell-shaped*
+
+---
+
+## {++ Back to New Jersey ++}
+
+<p class="subheader">{++ What changes when the 309 restaurants are our sample? ++}</p>
+
+{++ We know $\bar{x}=+0.47$ FTE and $S=8.45$ FTE. ++}
+
+. . .
+
+{++ How far might $\bar{x}$ be from the population mean $\mu$? ++}

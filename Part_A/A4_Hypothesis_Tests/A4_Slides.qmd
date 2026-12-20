@@ -1,0 +1,141 @@
+---
+format:
+  revealjs:
+    css: ../projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ A4 | Hypothesis Tests ++}
+
+---
+
+## Testing the Theory
+<p class="subheader">From estimating a range for $\mu$ to testing a specific claim about $\mu$.</p>
+
+{++ Our interval runs from −0.48 to +1.41 FTE per store. ++}
+
+. . .
+
+Instead of asking where μ might be, we test a specific value: μ = 0.
+
+---
+
+## The Null Hypothesis
+<p class="subheader">We formalize this approach by setting up a "null hypothesis"</p>
+
+{++ $H_0:\mu=0$ means zero average change in employment. ++}
+
+. . .
+
+{++ $H_1:\mu\ne0$ includes an increase or a decrease. ++}
+
+. . .
+
+How "surprising" is our data if $H_0$ were true?
+
+---
+
+## The t-Statistic
+<p class="subheader">How many standard errors is our sample mean from the null?</p>
+
+. . .
+
+The **t-statistic** measures how many standard errors our sample mean is from the null value:
+
+. . .
+
+$$t = \frac{\bar{x} - \mu_0}{S/\sqrt{n}}$$
+
+{++ $t=\dfrac{0.4667-0}{8.45/\sqrt{309}}\approx0.97$ ++}
+
+---
+
+## NJ Employment Change
+
+<p class="subheader">{++ Which other results are at least this far from zero? ++}</p>
+
+![](../figures/observed.png)
+
+---
+
+## Quantifying Surprise: The p-value
+<p class="subheader">What proportion of the null distribution is *at least as extreme* as our sample?</p>
+
+![](../figures/tails.png)
+
+. . .
+
+{++ $P(|T_{308}|\geq 0.9705)\approx0.333$ ++}
+
+---
+
+## {++ What does 0.33 mean? ++}
+
+<p class="subheader">{++ Is there a one-in-three chance that the null is true? ++}</p>
+
+{++ Under the null, we would see a test statistic this far from zero or farther about one time in three. ++}
+
+. . .
+
+**The p-value is NOT the probability the result is "due to chance."** All results reflect some combination of signal and noise. The p-value doesn't separate them.
+
+---
+
+## {++ One decision, two calculations ++}
+
+<p class="subheader">{++ Use a two-sided test at the 5% level. ++}</p>
+
+{++ The p-value exceeds 0.05. We fail to reject zero mean change. ++}
+
+. . .
+
+{++ The 95% interval includes zero. Which values would the test reject? ++}
+
+. . .
+
+{++ Would the same interval rule out a mean loss of one FTE? ++}
+
+---
+
+## Statistical vs. Practical Significance
+<p class="subheader">A caution about hypothesis testing</p>
+
+{++ An average gain of one FTE is also inside our interval. Would that matter to a restaurant? ++}
+
+. . .
+
+*> always consider the magnitude of the effect, not just the p-value*
+
+---
+
+## {++ Exercise A4 ++}
+
+<p class="subheader">{++ Is there a systematic difference, or is it just noise? ++}</p>
+
+You have 30 paired observations of wait times at a coffee shop. Each value is the afternoon wait minus the morning wait, measured in minutes. A positive difference means the afternoon wait was longer.
+
+. . .
+
+{++ Use the same differences you graphed in A1. ++}
+
+---
+
+## {++ What would have happened without the law? ++}
+
+<p class="subheader">{++ New Jersey gives us a before and an after. ++}</p>
+
+{++ What could Pennsylvania add? ++}

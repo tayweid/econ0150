@@ -1,0 +1,50 @@
+---
+margin: {top: 0.55in, right: 0.55in, bottom: 0.55in, left: 0.55in}
+fontsize: 10.5pt
+linestretch: 1.08
+plass:
+  number-equations: false
+  page-numbers: {show: false}
+---
+
+# {++ ECON 0150 | Homework A4 ++}
+
+### Study Setup
+
+A university runs a campus wellness program designed to reduce student anxiety. Anxiety is measured on a 0–21 scale for the same students before and after the program. For each student, we compute the paired difference:
+
+$$
+x_i = \text{after}_i - \text{before}_i
+$$
+
+A negative $x_i$ means the student's anxiety decreased. Our aim is to study whether the program worked to reduce student anxiety.
+
+### Testing a Model
+
+In practice we don't know $\sigma$ or $\mu$. Instead of constructing confidence intervals centered on $\mu$ using $\sigma$, we center them on $\bar{x}$ and swap in the sample standard deviation $S$ for $\sigma$. This swap introduces extra uncertainty which we account for using the t-distribution. Let's use this information to test whether the wellness program actually works.
+
+a) A university runs the program on $n = 25$ students and finds $\bar{x} = -2.8$ and $S = 4.6$. State the null hypothesis for testing whether the program has any effect on anxiety.
+
+b) Compute the probability of seeing a sample as extreme as $\bar{x}$ given the null hypothesis (*two-sided*).
+
+```python
+p_value = 2 * stats.t.cdf(-abs(x_bar), df=n-1, loc=0, scale=S/np.sqrt(n))
+```
+
+c) A large national study of a similar program surveys $n = 2,000$ students and finds $\bar{x} = -0.3$ and $S = 5$. Compute the p-value.
+
+d) A clinician considers a drop of at least 2 points on the anxiety scale to be meaningful. The first study found a 2.8-point drop. The second found a 0.3-point drop. Which result is *practically* significant? What does this tell you about the difference between statistical significance and practical significance?
+
+### Interpreting p-Values
+
+A researcher studying the effect of a new teaching method on exam scores conducts a hypothesis test and reports a p-value of 0.032.
+
+a) In your own words, what does this p-value tell us?
+
+b) If the researcher used a significance level of $\alpha = 0.05$, would they reject the null hypothesis? What if they used $\alpha = 0.01$?
+
+c) For each of the following statements, say whether it is **true or false** and explain your reasoning.
+
+1. A p-value of 0.10 means there is a 10% chance that the null hypothesis is true.
+2. If we fail to reject the null hypothesis, we have proven that it is true.
+3. A small p-value indicates that our observed result would be unlikely if the null hypothesis were true.

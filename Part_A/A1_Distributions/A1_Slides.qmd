@@ -1,0 +1,394 @@
+---
+format:
+  revealjs:
+    css: ../projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+<img src="../../parts/part-0/i/causality_intro.png" style="height: 200px !important; width: auto !important;">
+
+<br> <br>
+
+*Dr. Taylor Weidman*
+
+*taylorjweidman@pitt.edu | 4702 Posvar Hall*
+
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">How economists do data analysis.</p>
+<img src="../../parts/part-0/i/causality_intro.png" style="height: 200px !important; width: auto !important;">
+
+<br> <br>
+
+*<s>Dr.</s> **Taylor** <s>Weidman</s>*
+
+*taylorjweidman@pitt.edu | 4702 Posvar Hall*
+
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">How economists do data analysis.</p>
+<img src="../../parts/part-0/i/causality_intro.png" style="height: 200px !important; width: auto !important;">
+
+<br> <br>
+
+***Taylor***
+
+*taylorjweidman@pitt.edu | 4702 Posvar Hall*
+
+---
+
+## ECON 0150 | Economic **Dada** Analysis {.center}
+<p class="subheader-center">How economists do data analysis.</p>
+<img src="../../parts/part-0/i/causality_intro.png" style="height: 200px !important; width: auto !important;">
+
+<br> <br>
+
+***Taylor***
+
+*taylorjweidman@pitt.edu | 4702 Posvar Hall*
+
+---
+
+## ECON 0150 | Economic **Dada** Analysis {.center}
+<p class="subheader-center">How economists do data analysis.</p>
+
+:::: {.columns}
+::: {.column width="33%"}
+<img src="../../parts/part-0/i/dada_1.JPG">
+:::
+::: {.column width="33%"}
+<img src="../../parts/part-0/i/dada_2.jpg">
+:::
+::: {.column width="33%"}
+<img src="../../parts/part-0/i/dada_3.jpg">
+:::
+::::
+
+---
+
+## What is economic dada analysis?
+<p class="subheader">The data analysis done by economist fathers :)</p>
+
+---
+
+## What is economic data analysis?
+<p class="subheader">The data analysis done by economists :)</p>
+
+<br>
+
+::: {.fragment}
+Economists use data to build models and inform decisions.
+:::
+
+---
+
+## New Jersey, 1992
+<p class="subheader">A state raises its minimum wage.</p>
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../../parts/part-0/i/nj_news.png){height="350px"}
+:::
+::: {.column width="50%"}
+<img src="../../parts/part-0/i/nj_pa_map.png" height="350px" style="border-radius: 10px;">
+:::
+::::
+
+---
+
+## New Jersey, 1992
+<p class="subheader">A natural experiment.</p>
+
+:::: {.columns}
+::: {.column width="50%"}
+
+<br><br>
+
+| | NJ | PA |
+|:--|:--:|:--:|
+| **March 1992** | $4.25 | $4.25 |
+| **April 1, 1992** | $5.05 | $4.25 |
+
+:::
+::: {.column width="50%"}
+<img src="../../parts/part-0/i/nj_pa_map.png" height="350px" style="border-radius: 10px;">
+:::
+::::
+
+. . .
+
+<center>*What happens to employment?*</center>
+
+---
+
+## Economic Theory
+<p class="subheader">Supply and demand.</p>
+
+![](../../parts/part-0/i/fig_supply_demand.png)
+
+---
+
+## Economic Theory
+<p class="subheader">Equilibrium.</p>
+
+![](../../parts/part-0/i/fig_equilibrium.png)
+
+---
+
+## Economic Theory
+<p class="subheader">A binding price ceiling creates a shortage.</p>
+
+![](../../parts/part-0/i/fig_price_ceiling.png)
+
+---
+
+## Economic Theory
+<p class="subheader">A binding price floor creates a surplus.</p>
+
+![](../../parts/part-0/i/fig_price_floor.png)
+
+---
+
+## Economic Theory
+<p class="subheader">The labor market.</p>
+
+![](../../parts/part-0/i/fig_labor_market.png)
+
+---
+
+## Economic Theory
+<p class="subheader">A minimum wage is a price floor in the labor market.</p>
+
+![](../../parts/part-0/i/fig_minimum_wage.png)
+
+---
+
+## Card and Krueger
+<p class="subheader">Two economists decided to find out.</p>
+
+:::: {.columns}
+::: {.column width="10%"}
+:::
+::: {.column width="35%"}
+<center>
+<img src="../../parts/part-0/i/card.jpg" height="350px" style="border-radius: 10px;">
+
+David Card
+</center>
+:::
+::: {.column width="10%"}
+:::
+::: {.column width="35%"}
+<center>
+<img src="../../parts/part-0/i/krueger.jpg" height="350px" style="border-radius: 10px;">
+
+Alan Krueger
+</center>
+:::
+::: {.column width="10%"}
+:::
+::::
+
+---
+
+## Data
+<p class="subheader">Surveying fast-food restaurants before and after.</p>
+
+| | Wave 1 | Wave 2 |
+|:--|:--:|:--:|
+| **Timing** | Feb-Mar 1992 | Nov-Dec 1992 |
+| **Policy** | Before increase | After increase |
+| **Stores** | 410 | 399 |
+
+<br>
+
+*Burger King, KFC, Wendy's, Roy Rogers in NJ and eastern PA*
+
+---
+
+## What is Data?
+<p class="subheader">Data is a sample drawn from a process we want to understand.</p>
+
+$$x \sim F$$
+
+- $x$ = what we observe (our data)
+- $F$ = what generated it (the random variable)
+
+. . .
+
+{++ What did we observe in New Jersey? What would we like to learn? ++}
+
+---
+
+## How Do We Organize Data?
+<p class="subheader">Notation helps keep things organized.</p>
+
+<br>
+
+We write **$x_{it}$** where:
+
+- **i** (unordered) indexes entities (eg. people, firms, countries)
+- **t** (ordered) indexes time (eg. days, months, years)
+
+<br>
+
+. . .
+
+This distinguishes **substantive variables** (what we measure) from **index variables** (how we organize).
+
+---
+
+## Data Structures
+<p class="subheader">Which indices ($i$, $t$) are active?</p>
+
+| | What varies | Example |
+|:--|:--|:--|
+| **Cross-section** | Entity (*i*) | Household incomes in 2024 |
+| **Time series** | Time (*t*) | Average US income from 1950–2024 |
+| **Panel** | Both (*i* and *t*) | Income across households, 1950–2024 |
+
+---
+
+## Variable Types
+<p class="subheader">What are the values ($x$)?</p>
+
+| | | Definition | Example |
+|:--|:--|:--|:--|
+| **Categorical** | Binary | Two categories | Employed (YES/NO) |
+| | Nominal | Unordered | Blood type (A, B, AB, O) |
+| | Ordinal | Ordered | Education (HS, BA, MA, PhD) |
+| **Numerical** | Discrete | Countable | Number of children |
+| | Continuous | Real numbers | Household income |
+
+---
+
+## {++ One restaurant, two interviews ++}
+
+<p class="subheader">{++ How much did employment change at NJ-113? ++}</p>
+
+| {++ Employees ++} | {++ Before ++} | {++ After ++} |
+|:---|---:|---:|
+| {++ Full-time ++} | 0 | 2 |
+| {++ Part-time ++} | 22 | 40 |
+| {++ Managers ++} | 4 | 5 |
+
+. . .
+
+{++ Count managers and full-time workers once and part-time workers at half weight. ++}
+
+. . .
+
+{++ $27-15=+12$ full-time equivalents (FTE) ++}
+
+---
+
+## {++ One row per restaurant ++}
+
+<p class="subheader">{++ Which stores can contribute a change? ++}</p>
+
+| {++ Store ++} | {++ Change in FTE ++} |
+|:---|---:|
+| NJ-113 | +12.00 |
+| NJ-123 | +6.50 |
+| NJ-135 | −1.00 |
+| NJ-138 | +2.25 |
+
+. . .
+
+{++ We have both employment counts for 309 of the 331 New Jersey restaurants. ++}
+
+. . .
+
+{++ A permanent closure contributes a zero after the increase. What if a manager skipped the employment question? ++}
+
+---
+
+## The Framework: Select, Transform, Encode
+<p class="subheader">Every visualization follows three steps</p>
+
+::: {.incremental}
+- **SELECT**: Which rows are we looking at?
+- **TRANSFORM**: How do we summarize or reshape the data?
+- **ENCODE**: How do we map values to visual elements?
+:::
+
+---
+
+## {++ Did employment fall in New Jersey? ++}
+
+<p class="subheader">{++ What would the histogram look like if most stores cut jobs? ++}</p>
+
+![](../figures/bins.png)
+
+. . .
+
+{++ Which bar contains the stores with zero change? ++}
+
+---
+
+## Histograms: Summary
+<p class="subheader">... use the right summary tool for the variable type</p>
+
+<br><br>
+
+:::{.incremental}
+- Use histograms to visualize continuous variables.
+- Make histograms with equally sized bins.
+- Histograms with bins that are too narrow increase statistical noise, which can obscure underlying relationships.
+:::
+
+---
+
+## Describing the Distribution: Center and Spread
+<p class="subheader">Two numbers that summarize a histogram</p>
+
+. . .
+
+- **Mean**: the average value (center)
+
+. . .
+
+- **Standard Deviation (SD)**: typical distance from the mean (spread)
+
+---
+
+## {++ The average change ++}
+
+<p class="subheader">{++ How well does the mean describe a single restaurant? ++}</p>
+
+{++ The average change was +0.47 FTE per restaurant. ++}
+
+. . .
+
+{++ The standard deviation of the changes was 8.45 FTE. ++}
+
+. . .
+
+{++ Would another sample tell the same story? ++}
+
+---
+
+## {++ Exercise A1 ++}
+
+<p class="subheader">{++ What does one row represent in each file? ++}</p>
+
+Load each dataset and identify its structure, variable type, indices, and number of variables.
+
+. . .
+
+**Histograms: Starbucks Customer Ages**
+
+**Question:** Which bin width works best?

@@ -1,0 +1,155 @@
+---
+format:
+  revealjs:
+    css: ../projection.css
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.075
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    controls: false
+filters:
+  - ../projection.lua
+---
+
+## ECON 0150 | Economic Data Analysis {.center}
+<p class="subheader-center">The economist's data analysis skillset.</p>
+
+<br>
+
+### {++ A3 | Confidence Intervals ++}
+
+---
+
+## {++ How precise is the average change? ++}
+
+<p class="subheader">{++ The sample mean is +0.47 FTE per restaurant. ++}</p>
+
+**"What values of the population mean are consistent with the data we observed?"**
+
+. . .
+
+{++ Could the average restaurant have lost a whole FTE? Could it have gained one? ++}
+
+---
+
+## {++ Exercise A3 ++}
+
+<p class="subheader">{++ Start with a simulation where we know the answer. ++}</p>
+
+{++ Assume a normal population with $\mu=0$ and $\sigma=9.8$ FTE. Draw 331 stores per sample. ++}
+
+. . .
+
+**Question 1.** What is the standard error of the sample mean?
+
+. . .
+
+{++ $9.8/\sqrt{331}\approx0.54$ FTE. How often should the mean land within two standard errors of zero? ++}
+
+---
+
+## The Problem
+<p class="subheader">We centered the confidence interval on $\mu$. **But we don't *know* $\mu$**.</p>
+
+{++ How can we use a band around a mean we don’t know? ++}
+
+---
+
+## The Centerpoint Flip
+<p class="subheader">The distance between $\bar{x}$ and $\mu$ is the same in both directions.</p>
+
+<br>
+
+. . .
+
+If $\bar{x}$ is within $1\times SE$ of $\mu$, then $\mu$ is within $1\times SE$ of $\bar{x}$.
+
+. . .
+
+<br>
+
+*> instead of asking where $\bar{x}$ lands relative to $\mu$...*
+
+. . .
+
+*> we ask where $\mu$ could be relative to our observed $\bar{x}$*
+
+---
+
+## The Centerpoint Flip
+
+<p class="subheader">{++ The same 40 samples appear twice. Each interval extends two standard errors on either side of its center. ++}</p>
+
+![](../figures/flip.png)
+
+. . .
+
+{++ Each dot is a sample mean. Which samples miss in both plots? ++}
+
+---
+
+## Confidence Intervals: Interpretation
+
+A 95% confidence interval means:
+
+- **"If we repeated this sampling process many times, 95% of the intervals we construct would contain the true mean ($\mu$)."**
+- It does **not** mean there’s a 95% chance that $\mu$ is in this particular interval. The true mean is fixed; it’s the interval that varies.
+
+---
+
+## Confidence Intervals: Unknown $\sigma$
+<p class="subheader">What if we don't know $\sigma$ either?</p>
+
+<br>
+
+:::{.incremental}
+- We used $\bar{x}$ to estimate $\mu$. Can we use $S$ to estimate $\sigma$?
+- Yes, but $S$ is itself a random variable, varying from sample to sample.
+- Replacing $\sigma$ with $S$ introduces a new source of uncertainty.
+:::
+
+---
+
+## The t-Distribution
+<p class="subheader">...accounts for the extra uncertainty in $S$ around $\sigma$.</p>
+
+![](../figures/reference.png)
+
+---
+
+## Putting It All Together
+
+<p class="subheader">{++ Return to the 309 matched changes. ++}</p>
+
+{++ $SE = S/\sqrt{n} = 8.45/\sqrt{309}\approx 0.48$ FTE ++}
+
+. . .
+
+{++ The critical value for 95% confidence with 308 degrees of freedom is about 1.968. ++}
+
+. . .
+
+{++ $\bar{x}\pm t^* SE\approx0.47\pm0.95$ FTE ++}
+
+---
+
+## New Jersey: 95% Confidence Interval
+
+<p class="subheader">{++ Which population means are consistent with these data? ++}</p>
+
+![](../figures/interval.png)
+
+. . .
+
+{++ The interval describes a mean change. Could one store lose 12 FTE? ++}
+
+---
+
+## {++ What if the true mean change were zero? ++}
+
+<p class="subheader">{++ Would +0.47 FTE be surprising? ++}</p>
+
+{++ How would you answer from the interval alone? ++}

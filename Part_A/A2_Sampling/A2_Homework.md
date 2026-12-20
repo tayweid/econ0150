@@ -1,0 +1,44 @@
+---
+margin: {top: 0.55in, right: 0.55in, bottom: 0.55in, left: 0.55in}
+fontsize: 10.5pt
+linestretch: 1.08
+plass:
+  number-equations: false
+  page-numbers: {show: false}
+---
+
+# {++ ECON 0150 | Homework A2 ++}
+
+### Q1. The Central Limit Theorem with a Normal Population
+
+The wait times (in minutes) at a restaurant follow a normal distribution with mean $\mu = 12$ minutes and standard deviation $\sigma = 2.5$ minutes. In this question you will explore what happens to the distribution of **sample means** as the sample size increases.
+
+a) Take 1,000 samples of size $n = 5$ from this distribution. Compute the mean of each sample and plot a histogram of the 1,000 sample means. This line draws the samples and takes their means:
+
+```python
+sample_means_5 = np.random.normal(12, 2.5, size=(1000, 5)).mean(axis=1)
+```
+
+b) Repeat part a) for sample sizes $n = 30$ and $n = 100$. Plot all three histograms. Describe how the distribution of sample means changes as $n$ increases.
+
+c) Compute the standard deviation of the sample means for each sample size ($n = 5$, $n = 30$, $n = 100$).
+
+d) Compute the standard error $\sigma / \sqrt{n}$ for each sample size. Compare these values to the standard deviations you computed in part c).
+
+e) In your own words, why does the spread of the sampling distribution decrease as $n$ increases?
+
+\newpage
+
+### Q2. The Central Limit Theorem with a Skewed Population
+
+Now consider a different scenario. Wait times at a busy food truck follow an **exponential distribution** with a mean of 5 minutes. This distribution is skewed right: most waits are short, but some are very long. Use `np.random.exponential(5, size=n)` to draw `n` observations from this population.
+
+a) Draw 10,000 observations from this population and plot the histogram. Describe the shape. Is it normal?
+
+b) Take 1,000 samples of size $n = 5$ from this population. Compute the mean of each sample and plot a histogram of the sample means.
+
+c) Repeat part b) for $n = 30$. Plot the histogram and describe how the shape changed compared to $n = 5$.
+
+d) For both $n = 5$ and $n = 30$, compare the standard deviation of the sample means to the standard error $\sigma / \sqrt{n}$. For the exponential distribution, the population standard deviation equals the mean, so $\sigma = 5$.
+
+e) In your own words, what does the Central Limit Theorem guarantee about the shape of the sampling distribution, regardless of the population shape?
